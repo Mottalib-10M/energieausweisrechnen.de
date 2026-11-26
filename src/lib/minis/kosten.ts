@@ -12,7 +12,7 @@ export default (l: L): MiniSpec => ({
   ],
   run: (v) => {
     const c = preisCheck({ art: v.art === 2 ? 'bedarf' : 'verbrauch', mfh: v.mfh === 1, preis: v.preis });
-    const lage = { leer: T(l, 'Preis eingeben', 'Enter a price'), billig: T(l, 'Auffällig billig', 'Suspiciously cheap'), unter: T(l, 'Günstig', 'Below the range'), im: T(l, 'Im üblichen Rahmen', 'In the usual range'), ueber: T(l, 'Über dem Rahmen', 'Above the range') }[c.lage];
+    const lage = { leer: T(l, 'Preis eingeben', 'Enter a price'), billig: T(l, 'Auffällig billig', 'Suspiciously cheap'), unter: T(l, 'Günstig', 'Below the range'), im: T(l, 'Im üblichen Rahmen', 'In the usual range'), ueber: T(l, 'Über dem Rahmen', 'Above the range') }[c.lage]!;
     return {
       verdict: true,
       head: [T(l, 'Ihr Angebot', 'Your quote'), lage],
