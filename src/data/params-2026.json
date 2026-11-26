@@ -1,0 +1,438 @@
+{
+  "_lisezmoi": "Paramètres du site (RECETTE §4). Deux époques pour le droit du Energieausweis : jusqu'au 31.12.2026 (GModG Art. 1) et dès le 1.1.2027 (Art. 2, BGBl. 2026 I Nr. 226, Art. 9 Abs. 2). Chaque valeur relue sur la source le 2026-11-26.",
+  "year": 2026,
+  "retrieved_at": "2026-11-26",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-12-31",
+  "recht": {
+    "_quelle": "BGBl. 2026 I Nr. 226 (Art. 1, 2, 9) ; gesetze-im-internet.de/geg (Stand Art. 1)",
+    "bgbl": "BGBl. 2026 I Nr. 226",
+    "ausfertigung": "2026-07-23",
+    "verkuendet": "2026-07-28",
+    "in_kraft_art1": "2026-07-29",
+    "in_kraft_art2": "2027-01-01",
+    "gueltigkeit_jahre": 10,
+    "stichtag_1977": "1977-11-01",
+    "we_bedarf_unter": 5,
+    "klein_m2": 50,
+    "verbrauch_monate_2026": 36,
+    "verbrauch_jahre_2027": 2,
+    "abrechnung_max_monate": 18,
+    "ww_pauschal_2026": 20,
+    "ww_pauschal_2027": 16,
+    "kuehl_pauschal": 6,
+    "nf_faktor_keller": 1.35,
+    "nf_faktor_sonst": 1.2,
+    "nf_keller_we_max": 2,
+    "bussgeld_ausweis": 10000,
+    "bussgeld_daemmung": 50000,
+    "beratung_we_max": 2,
+    "geschoss_u": 0.24,
+    "geschoss_stichtag": "2002-02-01",
+    "geschoss_frist_jahre": 2,
+    "geschoss_we_max": 2,
+    "din_mindest": "DIN 4108-2: 2013-02"
+  },
+  "klassen": [
+    {
+      "k": "A+",
+      "bis": 30
+    },
+    {
+      "k": "A",
+      "bis": 50
+    },
+    {
+      "k": "B",
+      "bis": 75
+    },
+    {
+      "k": "C",
+      "bis": 100
+    },
+    {
+      "k": "D",
+      "bis": 130
+    },
+    {
+      "k": "E",
+      "bis": 160
+    },
+    {
+      "k": "F",
+      "bis": 200
+    },
+    {
+      "k": "G",
+      "bis": 250
+    },
+    {
+      "k": "H",
+      "bis": null
+    }
+  ],
+  "klassen_nwg_2027": [
+    {
+      "k": "A",
+      "bis": 1.0
+    },
+    {
+      "k": "B",
+      "bis": 1.48
+    },
+    {
+      "k": "C",
+      "bis": 1.97
+    },
+    {
+      "k": "D",
+      "bis": 2.46
+    },
+    {
+      "k": "E",
+      "bis": 2.95
+    },
+    {
+      "k": "F",
+      "bis": 3.5
+    },
+    {
+      "k": "G",
+      "bis": null
+    }
+  ],
+  "beg": {
+    "_quelle": "Richtlinie BEG EM vom 17.08.2026, BAnz AT 27.08.2026 B1, Nr. 2 a, 5, 8.3.1, 8.4.1–8.4.3, 8.4.7, 8.6, 9.2.1, 10 ; bafa.de Gebäudehülle",
+    "satz_huelle": 0.15,
+    "satz_anlage": 0.15,
+    "isfp_bonus": 0.05,
+    "wpb_bonus": 0.05,
+    "wpb_ab": "2027-01-01",
+    "wpb_max_antraege": 3,
+    "isfp_jahre": 15,
+    "min_invest": 300,
+    "hoechst": [
+      30000,
+      15000,
+      8000
+    ],
+    "hoechst_isfp": [
+      60000,
+      30000,
+      15000
+    ],
+    "we_stufe2_bis": 6,
+    "fachplanung_satz": 0.5,
+    "fachplanung_efh": 5000,
+    "fachplanung_we": 2000,
+    "fachplanung_max": 20000,
+    "fachplanung_mfh_ab_we": 3,
+    "kumulierung_max": 0.6,
+    "bestand_jahre": 5,
+    "richtlinie_ab": "2026-07-21",
+    "richtlinie_bis": "2030-12-31",
+    "alt_bis": "2026-07-20"
+  },
+  "tma": {
+    "_quelle": "Anlage TMA zur BEG EM (BAnz AT 27.08.2026 B1), Wohngebäude, Umax in W/(m²·K)",
+    "fenster": 0.95,
+    "fenster_ertuechtigung": 1.3,
+    "fenster_barrierearm": 1.1,
+    "fenster_denkmal": 1.4,
+    "dachfenster": 1.0,
+    "tuer": 1.3,
+    "aussenwand": 0.2,
+    "schraegdach": 0.14,
+    "flachdach": 0.14,
+    "geschossdecke": 0.14,
+    "gaube": 0.2,
+    "kellerdecke": 0.25
+  },
+  "ebw": {
+    "_quelle": "bafa.de, Bundesförderung Energieberatung für Wohngebäude",
+    "satz": 0.5,
+    "max_12": 650,
+    "max_3": 850,
+    "weg": 250,
+    "alter_jahre": 10,
+    "abstand_jahre": 4
+  },
+  "kfw261": {
+    "_quelle": "KfW-Merkblatt 261, Stand 09/2026, gültig ab 24.09.2026",
+    "gueltig_ab": "2026-09-24",
+    "kredit_max": 150000,
+    "tz": {
+      "denkmal": 0.05,
+      "85": 0.0,
+      "70": 0.0,
+      "55": 0.05,
+      "40": 0.1
+    },
+    "nh": 0.05,
+    "wpb": 0.1,
+    "wpb_stufen": [
+      "70",
+      "55",
+      "40"
+    ],
+    "sersan": {
+      "70": 0.05,
+      "55": 0.15,
+      "40": 0.15
+    },
+    "ee_anteil": 0.65,
+    "bb_satz": 0.5,
+    "bb_efh": 5000,
+    "bb_we": 2000,
+    "bb_max": 20000,
+    "nr": "261"
+  },
+  "st35c": {
+    "_quelle": "§ 35c EStG ; § 52 Abs. 35a EStG",
+    "s": [
+      0.07,
+      0.07,
+      0.06
+    ],
+    "m": [
+      14000,
+      14000,
+      12000
+    ],
+    "gesamt": 40000,
+    "alter_jahre": 10,
+    "berater": 0.5,
+    "ende": "2029-12-31"
+  },
+  "preise": {
+    "_quelle": "ADAC (Stand 29.07.2026), Richtwerte ; Verbraucherzentrale (Stand 09.10.2025), Warnschwelle",
+    "verbrauch_efh": [
+      50,
+      120
+    ],
+    "verbrauch_mfh": [
+      100,
+      400
+    ],
+    "bedarf_efh": [
+      300,
+      500
+    ],
+    "bedarf_mfh": [
+      500,
+      1500
+    ],
+    "vz_billig": 70,
+    "vz_einfach": 100
+  },
+  "sources": {
+    "bgbl226": {
+      "url": "https://www.recht.bund.de/bgbl/1/2026/226/VO.html",
+      "label": {
+        "de": "Gesetz zur Änderung des Gebäudeenergiegesetzes vom 23.07.2026, BGBl. 2026 I Nr. 226 (Gebäudemodernisierungsgesetz)",
+        "en": "Act amending the Building Energy Act of 23 July 2026, Federal Law Gazette 2026 I no. 226 (Building Modernisation Act)"
+      },
+      "published": "2026-07-28"
+    },
+    "gmodg": {
+      "url": "https://www.gesetze-im-internet.de/geg/",
+      "label": {
+        "de": "Gebäudemodernisierungsgesetz (GModG), geltende Fassung",
+        "en": "Building Modernisation Act (GModG), current text"
+      }
+    },
+    "gmodg3": {
+      "url": "https://www.gesetze-im-internet.de/geg/__3.html",
+      "label": {
+        "de": "§ 3 GModG: Begriffsbestimmungen (kleines Gebäude, Baudenkmal)",
+        "en": "Section 3 GModG: definitions (small building, listed building)"
+      }
+    },
+    "gmodg35": {
+      "url": "https://www.gesetze-im-internet.de/geg/__35.html",
+      "label": {
+        "de": "§ 35 GModG: Nachrüstung eines bestehenden Gebäudes (oberste Geschossdecke)",
+        "en": "Section 35 GModG: retrofit of an existing building (top-floor ceiling)"
+      }
+    },
+    "gmodg79": {
+      "url": "https://www.gesetze-im-internet.de/geg/__79.html",
+      "label": {
+        "de": "§ 79 GModG: Grundsätze des Energieausweises (zehn Jahre gültig)",
+        "en": "Section 79 GModG: principles of the energy certificate (valid ten years)"
+      }
+    },
+    "gmodg80": {
+      "url": "https://www.gesetze-im-internet.de/geg/__80.html",
+      "label": {
+        "de": "§ 80 GModG: Ausstellung und Verwendung von Energieausweisen",
+        "en": "Section 80 GModG: issuing and using energy certificates"
+      }
+    },
+    "gmodg81": {
+      "url": "https://www.gesetze-im-internet.de/geg/__81.html",
+      "label": {
+        "de": "§ 81 GModG: Energiebedarfsausweis",
+        "en": "Section 81 GModG: demand-based certificate"
+      }
+    },
+    "gmodg82": {
+      "url": "https://www.gesetze-im-internet.de/geg/__82.html",
+      "label": {
+        "de": "§ 82 GModG: Energieverbrauchsausweis",
+        "en": "Section 82 GModG: consumption-based certificate"
+      }
+    },
+    "gmodg83": {
+      "url": "https://www.gesetze-im-internet.de/geg/__83.html",
+      "label": {
+        "de": "§ 83 GModG: Ermittlung und Bereitstellung von Daten",
+        "en": "Section 83 GModG: collecting and supplying data"
+      }
+    },
+    "gmodg86": {
+      "url": "https://www.gesetze-im-internet.de/geg/__86.html",
+      "label": {
+        "de": "§ 86 GModG: Energieeffizienzklasse eines Wohngebäudes",
+        "en": "Section 86 GModG: efficiency class of a residential building"
+      }
+    },
+    "gmodg87": {
+      "url": "https://www.gesetze-im-internet.de/geg/__87.html",
+      "label": {
+        "de": "§ 87 GModG: Pflichtangaben in einer Immobilienanzeige",
+        "en": "Section 87 GModG: mandatory details in a property advert"
+      }
+    },
+    "gmodg88": {
+      "url": "https://www.gesetze-im-internet.de/geg/__88.html",
+      "label": {
+        "de": "§ 88 GModG: Ausstellungsberechtigung für Energieausweise",
+        "en": "Section 88 GModG: who may issue energy certificates"
+      }
+    },
+    "gmodg108": {
+      "url": "https://www.gesetze-im-internet.de/geg/__108.html",
+      "label": {
+        "de": "§ 108 GModG: Bußgeldvorschriften",
+        "en": "Section 108 GModG: fines"
+      }
+    },
+    "anlage10": {
+      "url": "https://www.gesetze-im-internet.de/geg/anlage_10.html",
+      "label": {
+        "de": "Anlage 10 GModG: Energieeffizienzklassen von Wohngebäuden",
+        "en": "Annex 10 GModG: efficiency classes of residential buildings"
+      }
+    },
+    "begem": {
+      "url": "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline",
+      "label": {
+        "de": "Richtlinie BEG Einzelmaßnahmen vom 17.08.2026, BAnz AT 27.08.2026 B1 (in Kraft seit 21.07.2026)",
+        "en": "BEG individual measures guideline of 17 August 2026, Federal Gazette AT 27.08.2026 B1 (in force since 21 July 2026)"
+      },
+      "published": "2026-08-27"
+    },
+    "bafaHuelle": {
+      "url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html",
+      "label": {
+        "de": "BAFA: Einzelmaßnahmen an der Gebäudehülle (iSFP-Bonus, WPB-Bonus)",
+        "en": "BAFA: individual measures on the building envelope (iSFP and WPB bonus)"
+      }
+    },
+    "bafaEbw": {
+      "url": "https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html",
+      "label": {
+        "de": "BAFA: Bundesförderung der Energieberatung für Wohngebäude",
+        "en": "BAFA: federal grant for energy advice on residential buildings"
+      }
+    },
+    "kfw261": {
+      "url": "https://www.kfw.de/261",
+      "label": {
+        "de": "KfW: Kredit 261, BEG Wohngebäude, Effizienzhaus sanieren",
+        "en": "KfW: loan 261, efficient residential buildings, renovate to an efficiency house"
+      }
+    },
+    "merkblatt261": {
+      "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-%28Inlandsf%C3%B6rderung%29/PDF-Dokumente/6000004854_M_261.pdf",
+      "label": {
+        "de": "KfW-Merkblatt 261, Stand 09/2026, gültig ab 24.09.2026",
+        "en": "KfW information sheet 261, edition 09/2026, valid from 24 September 2026"
+      }
+    },
+    "estg35c": {
+      "url": "https://www.gesetze-im-internet.de/estg/__35c.html",
+      "label": {
+        "de": "§ 35c EStG: Steuerermäßigung für energetische Maßnahmen",
+        "en": "Section 35c Income Tax Act: tax reduction for energy-saving work"
+      }
+    },
+    "estg52": {
+      "url": "https://www.gesetze-im-internet.de/estg/__52.html",
+      "label": {
+        "de": "§ 52 Abs. 35a EStG: Anwendung von § 35c bis Ende 2029",
+        "en": "Section 52(35a) Income Tax Act: s. 35c applies to work finished by end-2029"
+      }
+    },
+    "adac": {
+      "url": "https://www.adac.de/rund-ums-haus/energie/spartipps/energieausweis/",
+      "label": {
+        "de": "ADAC: Energieausweis fürs Haus, Kosten 2026 (Stand 29.07.2026)",
+        "en": "ADAC: energy certificate for your home, 2026 costs (as of 29 July 2026)"
+      },
+      "published": "2026-07-29"
+    },
+    "vzKosten": {
+      "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/so-kommen-sie-an-einen-energieausweis-fuer-ihre-immobilie-24058",
+      "label": {
+        "de": "Verbraucherzentrale: So kommen Sie an einen Energieausweis (Stand 09.10.2025)",
+        "en": "Consumer advice centre: how to get an energy certificate (as of 9 October 2025)"
+      },
+      "published": "2025-10-09"
+    },
+    "vzPflicht": {
+      "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/energieausweis-wer-braucht-ihn-24054",
+      "label": {
+        "de": "Verbraucherzentrale: Für wen ein Energieausweis Pflicht ist (Stand 31.08.2026)",
+        "en": "Consumer advice centre: who needs an energy certificate (as of 31 August 2026)"
+      },
+      "published": "2026-08-31"
+    },
+    "gmodg85": {
+      "url": "https://www.gesetze-im-internet.de/geg/__85.html",
+      "label": {
+        "de": "§ 85 GModG: Angaben im Energieausweis",
+        "en": "Section 85 GModG: contents of the energy certificate"
+      }
+    },
+    "gmodg98": {
+      "url": "https://www.gesetze-im-internet.de/geg/__98.html",
+      "label": {
+        "de": "§ 98 GModG: Registriernummer",
+        "en": "Section 98 GModG: registration number"
+      }
+    }
+  },
+  "exemple": {
+    "_regle": "Un seul personnage d'exemple (MASTERFACTORY §9.3).",
+    "description": {
+      "de": "Beispiel: Einfamilienhaus von 1972, 140 m², Energieausweis vom März 2017, Fassade und Fenster geplant",
+      "en": "Example: detached house from 1972, 140 m², certificate from March 2017, façade and windows planned"
+    },
+    "valeurs": {
+      "ausstellJahr": 2017,
+      "ausstellMonat": 3,
+      "baujahr": 1972,
+      "wohnflaeche": 140,
+      "we": 1,
+      "kennwert": 165,
+      "verbrauch": 23100,
+      "daemmung": 38000,
+      "fenster": 18000,
+      "anlage": 0,
+      "honorar": 1600,
+      "kredit": 120000
+    }
+  }
+}

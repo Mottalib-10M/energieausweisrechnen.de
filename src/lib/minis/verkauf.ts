@@ -1,0 +1,27 @@
+import { P } from '../engine';
+import { T, num, type L } from './_kit';
+import type { MiniSpec } from '../mini-types';
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Ihr Fahrplan beim Hausverkauf', 'Your timeline when selling'),
+  cta: T(l, 'Bis wann Ihr Ausweis gilt', 'How long your certificate is valid'),
+  exemple: P.exemple.description[l],
+  inputs: [
+    { id: 'anzeige', label: T(l, 'Inserat in Portal oder Zeitung?', 'Advert on a portal or in a paper?'), def: 1, options: [{ value: '1', label: T(l, 'Ja', 'Yes') }, { value: '0', label: T(l, 'Nein', 'No') }] },
+    { id: 'besichtigung', label: T(l, 'Besichtigung geplant?', 'Viewing planned?'), def: 1, options: [{ value: '1', label: T(l, 'Ja', 'Yes') }, { value: '0', label: T(l, 'Nein', 'No') }] },
+    { id: 'neu', label: T(l, 'Ausweis ausgestellt', 'Certificate issued'), def: 0, options: [{ value: '0', label: T(l, 'vor 2027', 'before 2027') }, { value: '1', label: T(l, 'ab 2027', 'in 2027 or later') }] },
+    { id: 'we', label: T(l, 'Wohnungen im Haus', 'Homes in the building'), def: P.exemple.valeurs.we, max: 500, avance: true },
+  ],
+  run: (v) => {
+    const rows: Array<[string, string]> = [];
+    if (v.anzeige) rows.push([T(l, '1. Inserat', '1. Advert'), v.neu ? T(l, 'Art, Ausstellungsdatum, Primärenergiebedarf, Klasse, Baujahr, Energieträger', 'type, issue date, primary energy demand, class, year built, heating fuel') : T(l, 'Art, Endenergiewert, Energieträger, Baujahr, Klasse', 'type, final energy value, heating fuel, year built, class')]);
+    rows.push([v.besichtigung ? T(l, '2. Besichtigung', '2. Viewing') : T(l, '2. Ohne Besichtigung', '2. No viewing'), v.besichtigung ? T(l, 'spätestens dort vorlegen oder aushängen', 'show or display it there at the latest') : T(l, 'unverzüglich vorlegen, spätestens auf Verlangen', 'show it promptly, at the latest on request')]);
+    rows.push([T(l, '3. Nach dem Kaufvertrag', '3. After the contract'), T(l, 'Ausweis oder Kopie unverzüglich übergeben', 'hand over the certificate or a copy promptly')]);
+    if (!v.neu && v.we <= P.recht.beratung_we_max) rows.push([T(l, 'Bis Ende 2026', 'Up to end-2026'), T(l, 'Käufer muss ein Beratungsgespräch zum Ausweis führen, wenn es kostenlos angeboten wird', 'the buyer must have an advisory talk on the certificate if offered free')]);
+    return {
+      head: [T(l, 'Schritte für Sie', 'Steps for you'), `${rows.length}`],
+      rows,
+      alert: T(l, `Jeder Schritt ist bußgeldbewehrt: bis ${num(P.recht.bussgeld_ausweis, l)} €.`, `Each step carries a fine of up to €${num(P.recht.bussgeld_ausweis, l)}.`),
+      sources: T(l, '§ 80 Abs. 4, § 87, § 108 GModG; § 112 Abs. 3 in der Fassung ab 1.1.2027', 'ss. 80(4), 87, 108 GModG; s. 112(3) as from 1 Jan 2027'),
+    };
+  },
+});

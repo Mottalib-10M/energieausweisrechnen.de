@@ -1,0 +1,85 @@
+---
+/** Methode und Quellen (Vertrauensseite, RECETTE §8.2): wie jede Rechnung gemacht wird, mit den Werten aus params-2026.json. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { formatMoney, formatPercent, formatDecimal, displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const tag = de ? 'de-DE' : 'en-GB';
+const $ = (x: number) => formatMoney(x, Number.isInteger(x) ? 0 : 2, lang);
+const pc = (x: number) => formatPercent(x, 0, lang);
+const n = (x: number) => formatDecimal(x, 2, lang);
+const d = (iso: string) => displayDate(iso, tag);
+const R = P.recht, B = P.beg, K = P.kfw261;
+const title = de ? 'Energieausweis-Rechner: Methode, Rechenweg und alle Quellen' : 'Energy certificate calculator: method, workings, sources';
+const description = de ? 'So rechnen wir: Gültigkeit, Pflicht und Ausweistyp nach GModG bis 2026 und ab 2027, Klassen nach Anlage 10, BAFA-Zuschuss mit iSFP-Bonus, KfW 261, § 35c EStG.' : 'How each figure is worked out: validity, duty and certificate type under the GModG to 2026 and from 2027, annex 10 classes, BAFA grant and iSFP bonus, KfW 261.';
+const h1 = de ? 'Methode und Quellen' : 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources);
+const bsp = M.begZuschuss({ daemmung: 50000, fenster: 0, anlage: 0, we: 1, isfp: true, wpb: false, antrag: '2026-12-01' });
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: de ? 'Start' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  {de ? (
+  <div class="prose prose-slate max-w-none">
+    <h2>1. Rechtsstand</h2>
+    <p>Grundlage ist das Gebäudemodernisierungsgesetz (GModG), so heißt das Gebäudeenergiegesetz seit dem {d(R.in_kraft_art1)}. Das Änderungsgesetz vom {d(R.ausfertigung)} ist verkündet ({R.bgbl}). Die Regeln zum Energieausweis aus Artikel 2 gelten ab dem {d(R.in_kraft_art2)}. Jeder Rechner, der davon abhängt, fragt nach dem Datum oder rechnet beide Fassungen. Den Text bis Ende 2026 lesen wir auf gesetze-im-internet.de, den Text ab 2027 im Bundesgesetzblatt.</p>
+    <h2>2. Gültigkeit und Pflicht</h2>
+    <p>Gültigkeit: Ausstellungsmonat plus {R.gueltigkeit_jahre} Jahre (§ 79 Abs. 3). Pflicht: Anlass Verkauf, Neuvermietung, Neubau, ab 2027 auch Verlängerung (§ 80); ausgenommen kleine Gebäude bis {R.klein_m2} m² (ab 2027 unter {R.klein_m2} m²) und, bis Ende 2026, Baudenkmäler. Ausweistyp: bis Ende 2026 Bedarfsausweis für Wohngebäude unter {R.we_bedarf_unter} Wohnungen mit Bauantrag vor dem 1.11.1977 ohne Stand der Wärmeschutzverordnung 1977; ab 2027 Bedarfsausweis für Gebäude, die nicht ausschließlich dem Wohnen dienen.</p>
+    <h2>3. Kennwert und Klasse</h2>
+    <p>Aus dem Verbrauch: Verbrauch geteilt durch die Nutzfläche; ohne Angabe das {n(R.nf_faktor_sonst)}-fache der Wohnfläche, bei bis zu {R.nf_keller_we_max} Wohnungen mit beheiztem Keller das {n(R.nf_faktor_keller)}-fache (§ 82 Abs. 2). Warmwasser dezentral: Zuschlag {R.ww_pauschal_2026} kWh/(m²·a), ab 2027 {R.ww_pauschal_2027}. Eine Witterungsbereinigung machen wir nicht; der Ausweis kann deshalb leicht abweichen. Klasse nach Anlage 10 (A+ bis {P.klassen[0].bis} … H über {P.klassen[7].bis} kWh/(m²·a)). Abrechnungen: {R.verbrauch_monate_2026} Monate, ab 2027 {R.verbrauch_jahre_2027} Jahre, letzte höchstens {R.abrechnung_max_monate} Monate alt.</p>
+    <h2>4. BAFA-Zuschuss (BEG EM)</h2>
+    <p>Richtlinie vom 17.08.2026: Gebäudehülle und Anlagentechnik ohne Heizung {pc(B.satz_huelle)}. Höchstgrenze je Gebäude und Kalenderjahr {$(B.hoechst[0])} für die erste Wohnung, {$(B.hoechst[1])} für die zweite bis sechste, {$(B.hoechst[2])} ab der siebten; mit iSFP {$(B.hoechst_isfp[0])} / {$(B.hoechst_isfp[1])} / {$(B.hoechst_isfp[2])}, sofern die Kosten die einfache Grenze erreichen. iSFP-Bonus {pc(B.isfp_bonus)} nur auf den Teil über der einfachen Grenze: bei {$(bsp.summe)} Kosten für ein Einfamilienhaus {$(bsp.basis)} + {$(bsp.isfpTeil)} = {$(bsp.zuschuss)}. WPB-Bonus {pc(B.wpb_bonus)} auf Dämmung, nur mit iSFP, für Anträge ab dem Start, den das BAFA für das erste Quartal 2027 ankündigt; wir setzen ihn ab dem 1.1.2027 an, sobald »ab 2027« gewählt ist. Mindestinvestition {$(B.min_invest)} je Maßnahme. Fachplanung und Baubegleitung {pc(B.fachplanung_satz)}, förderfähig höchstens {$(B.fachplanung_efh)} (Ein- und Zweifamilienhaus) oder {$(B.fachplanung_we)} je Wohnung, höchstens {$(B.fachplanung_max)}.</p>
+    <h2>5. Energieberatung, KfW 261, § 35c</h2>
+    <p>Energieberatung für Wohngebäude: {pc(P.ebw.satz)} des Honorars, höchstens {$(P.ebw.max_12)} (1–2 Wohnungen) oder {$(P.ebw.max_3)} (ab 3), {$(P.ebw.weg)} Zusatz für Eigentümergemeinschaften. KfW 261 (Merkblatt 09/2026): Tilgungszuschuss EH 55 {pc(K.tz['55'])}, EH 40 {pc(K.tz['40'])}, Denkmal {pc(K.tz.denkmal)}, EH 85 und 70 {pc(K.tz['70'])}; NH +{pc(K.nh)}, WPB +{pc(K.wpb)} (EH 70, 55, 40), serielle Sanierung bis +{pc(K.sersan['55'])}; Kredit höchstens {$(K.kredit_max)} je Wohnung. Zinsen nennen wir nicht. § 35c EStG: {pc(P.st35c.s[0])} + {pc(P.st35c.s[1])} + {pc(P.st35c.s[2])}, höchstens {$(P.st35c.m[0])} / {$(P.st35c.m[1])} / {$(P.st35c.m[2])}, insgesamt {$(P.st35c.gesamt)}.</p>
+    <h2>6. Was wir nicht amtlich belegen können</h2>
+    <p>Preise für Energieausweise sind nicht geregelt; wir nennen die Spannen des ADAC und die Warnschwelle der Verbraucherzentrale und kennzeichnen sie als Richtwerte. Das genaue Startdatum des WPB-Bonus und die Kriterien des BAFA für ein Worst Performing Building sind noch nicht veröffentlicht oder von uns nicht im Wortlaut gelesen; die Definition stammt aus dem KfW-Merkblatt 261. Heizungsförderung und Photovoltaik behandeln wir nicht.</p>
+    <h2>7. Tests</h2>
+    <p>Jede Regel ist ein Test in <code>src/lib/engine/engine.test.ts</code>, unter anderem an den Beispielen des BAFA zum iSFP-Bonus. Ein fehlgeschlagener Test blockiert die Veröffentlichung.</p>
+    <h2>Was die Website nicht ist</h2>
+    <ul>
+      <li>Kein Energieberater und kein Aussteller von Energieausweisen; keine Rechtsberatung.</li>
+      <li>Keine Behörde: verbindlich sind das Gesetz, Ihr Energieausweis und der Bescheid von BAFA oder KfW.</li>
+      <li>Ohne Provision und ohne Affiliate-Links. Die Rechnung läuft in Ihrem Browser; nichts, was Sie eingeben, wird gesendet.</li>
+    </ul>
+    <h2>Aktualisierung</h2>
+    <p>Die Werte werden bei jeder Gesetzes- oder Richtlinienänderung neu gelesen. Ein gemeldeter Fehler an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> wird an der Fundstelle geprüft, korrigiert und zum Test. Siehe die <a href={route('editorial', lang)}>Redaktionsgrundsätze</a>.</p>
+    <h2>Alle Quellen</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.de}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Werte gelesen am <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  ) : (
+  <div class="prose prose-slate max-w-none">
+    <h2>1. Legal basis</h2>
+    <p>The basis is the Building Modernisation Act (GModG), the name of the former Buildings Energy Act since {d(R.in_kraft_art1)}. The amending act of {d(R.ausfertigung)} has been published ({R.bgbl}). The energy certificate rules in Article 2 apply from {d(R.in_kraft_art2)}. Every tool that depends on them asks for the date or calculates both versions. We read the text up to end-2026 on gesetze-im-internet.de and the text from 2027 in the Federal Law Gazette.</p>
+    <h2>2. Validity and duty</h2>
+    <p>Validity: month of issue plus {R.gueltigkeit_jahre} years (s. 79(3)). Duty: sale, new letting, new build, and from 2027 also lease extension (s. 80); small buildings up to {R.klein_m2} m² (from 2027 under {R.klein_m2} m²) and, until end-2026, listed buildings are exempt. Type: until end-2026 a demand certificate for residential buildings under {R.we_bedarf_unter} homes with a planning application before 1 Nov 1977 that miss the 1977 insulation standard; from 2027 a demand certificate for buildings not used solely for housing.</p>
+    <h2>3. Energy value and class</h2>
+    <p>From consumption: consumption divided by usable floor area; if unknown, {n(R.nf_faktor_sonst)} times the living area, or {n(R.nf_faktor_keller)} times for up to {R.nf_keller_we_max} homes with a heated cellar (s. 82(2)). Local hot water: {R.ww_pauschal_2026} kWh/(m²·a) added, from 2027 {R.ww_pauschal_2027}. We do not adjust for weather, so the certificate may differ slightly. Class under annex 10 (A+ up to {P.klassen[0].bis} … H over {P.klassen[7].bis} kWh/(m²·a)). Bills: {R.verbrauch_monate_2026} months, from 2027 {R.verbrauch_jahre_2027} years, the latest at most {R.abrechnung_max_monate} months old.</p>
+    <h2>4. BAFA grant (BEG EM)</h2>
+    <p>Guideline of 17 Aug 2026: building envelope and systems other than heating {pc(B.satz_huelle)}. Ceiling per building and calendar year {$(B.hoechst[0])} for the first home, {$(B.hoechst[1])} for the second to sixth, {$(B.hoechst[2])} from the seventh; with an iSFP {$(B.hoechst_isfp[0])} / {$(B.hoechst_isfp[1])} / {$(B.hoechst_isfp[2])}, provided costs reach the simple ceiling. iSFP bonus {pc(B.isfp_bonus)} only on the part above the simple ceiling: for {$(bsp.summe)} on a detached house, {$(bsp.basis)} + {$(bsp.isfpTeil)} = {$(bsp.zuschuss)}. WPB bonus {pc(B.wpb_bonus)} on insulation, only with an iSFP, for applications from the start BAFA announces for Q1 2027; we apply it from 1 Jan 2027 when “from 2027” is chosen. Minimum spend {$(B.min_invest)} per measure. Planning and supervision {pc(B.fachplanung_satz)}, eligible up to {$(B.fachplanung_efh)} (one- or two-family house) or {$(B.fachplanung_we)} per home, at most {$(B.fachplanung_max)}.</p>
+    <h2>5. Energy advice, KfW 261, s. 35c</h2>
+    <p>Residential energy advice: {pc(P.ebw.satz)} of the fee, capped at {$(P.ebw.max_12)} (1–2 homes) or {$(P.ebw.max_3)} (3+), {$(P.ebw.weg)} extra for owners’ associations. KfW 261 (sheet 09/2026): repayment grant EH 55 {pc(K.tz['55'])}, EH 40 {pc(K.tz['40'])}, listed {pc(K.tz.denkmal)}, EH 85 and 70 {pc(K.tz['70'])}; NH +{pc(K.nh)}, WPB +{pc(K.wpb)} (EH 70, 55, 40), serial renovation up to +{pc(K.sersan['55'])}; loan up to {$(K.kredit_max)} per home. We do not quote interest rates. Section 35c EStG: {pc(P.st35c.s[0])} + {pc(P.st35c.s[1])} + {pc(P.st35c.s[2])}, capped at {$(P.st35c.m[0])} / {$(P.st35c.m[1])} / {$(P.st35c.m[2])}, {$(P.st35c.gesamt)} in total.</p>
+    <h2>6. What we cannot source officially</h2>
+    <p>Certificate prices are not regulated; we give ADAC’s ranges and the consumer advice centre’s warning threshold and label them as guide values. The exact start date of the WPB bonus and BAFA’s criteria for a worst performing building are not yet published or not read by us in full; the definition comes from KfW sheet 261. We do not cover heating grants or solar panels.</p>
+    <h2>7. Tests</h2>
+    <p>Every rule is a test in <code>src/lib/engine/engine.test.ts</code>, including BAFA’s own examples for the iSFP bonus. A failing test blocks publication.</p>
+    <h2>What this site is not</h2>
+    <ul>
+      <li>Not an energy adviser or certificate issuer; not legal advice.</li>
+      <li>Not an authority: only the statute, your certificate and the BAFA or KfW notice are binding.</li>
+      <li>No commission and no affiliate links. Calculations run in your browser; nothing you enter is sent.</li>
+    </ul>
+    <h2>Updates</h2>
+    <p>Values are reread whenever the law or a guideline changes. An error reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> is checked against the reference, fixed and turned into a test. See the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>All sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.en}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Values read on <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  )}
+</PageLayout>

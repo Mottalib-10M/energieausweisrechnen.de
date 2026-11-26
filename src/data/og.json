@@ -1,0 +1,20 @@
+{
+ "accent": "#1F5F4A",
+ "symbol": "AW",
+ "variants": [
+  {
+   "file": "og-de.png",
+   "title": "Energieausweis 2026 und 2027\nnachgerechnet statt verkauft",
+   "subtitle": "Gültigkeit · Pflicht · Effizienzklasse · BAFA-Zuschuss · KfW 261",
+   "badge": "Nach GModG und BEG, Werte 2026 und 2027",
+   "brand": "Energieausweis Rechnen"
+  },
+  {
+   "file": "og-en.png",
+   "title": "German energy certificate 2026 and 2027\nworked out, not sold",
+   "subtitle": "Validity · Duty · Efficiency class · BAFA grant · KfW 261",
+   "badge": "From the GModG and BEG, 2026 and 2027 figures",
+   "brand": "Energieausweis Rechnen"
+  }
+ ]
+}

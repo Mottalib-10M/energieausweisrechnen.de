@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'de';
+---
+<PageLayout title="Energieausweis Rechnen: wer hinter den Rechnern steht" description="Wer Energieausweis Rechnen herausgibt, woher die Regeln zu Energieausweis, BAFA- und KfW-Förderung kommen, was wir nicht sind und wie Sie Fehler melden." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Über uns', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Über uns' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Über Energieausweis Rechnen</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Energieausweis Rechnen wird von {AUTHOR_NAME} herausgegeben. Die Website beantwortet die Fragen, die sich Eigentümer vor einem Verkauf, einer Vermietung oder einer Sanierung stellen: Brauche ich einen Energieausweis, welchen, bis wann gilt er, und welche Förderung bekomme ich für Dach, Fassade und Fenster?</p>
+    <h2>Warum es diese Website gibt</h2>
+    <p>Die Antwort ist auf viele Stellen verteilt: das Gebäudemodernisierungsgesetz, das ab 2027 neue Regeln zum Energieausweis bringt, die Richtlinie für Einzelmaßnahmen des BAFA, das Merkblatt der KfW und § 35c EStG. Viele Seiten im Netz nennen veraltete Fristen oder vermischen die Förderwege. Wir setzen diese Teile zusammen und zeigen jeden Schritt.</p>
+    <h2>Woher die Zahlen kommen</h2>
+    <p>Jeder Wert stammt aus dem Gesetzestext oder einer amtlichen Veröffentlichung (Bundesgesetzblatt, BAFA, KfW, Bundesfinanzministerium), gelesen am {displayDate(P.retrieved_at, 'de-DE')} und auf jeder Seite mit Fundstelle zitiert. Für 2027 rechnen wir nur mit dem verkündeten Gesetzestext. Preise für Energieausweise sind nicht geregelt; dort nennen wir Richtwerte von ADAC und Verbraucherzentrale und kennzeichnen sie. Wie gerechnet wird, steht in der <a href={route('method', lang)}>Methode</a>.</p>
+    <h2>Was wir nicht sind</h2>
+    <p>{AUTHOR_NAME} ist kein Energieberater, stellt keine Energieausweise aus und leistet keine Rechtsberatung. Wir sind keine Behörde und keine Förderbank. Unsere Ergebnisse sind Berechnungen nach Ihren Angaben: verbindlich sind das Gesetz, Ihr Energieausweis und der Bescheid von BAFA oder KfW. Für Ihren Einzelfall wenden Sie sich an einen Energieeffizienz-Experten.</p>
+    <h2>Finanzierung und Daten</h2><p>Die Website ist kostenlos und ohne Anmeldung. Wir erhalten keine Provision, setzen keine Affiliate-Links und vermitteln weder Energieberater noch Aussteller oder Handwerker. Die Rechnung läuft in Ihrem Browser: nichts, was Sie eingeben, wird gesendet. Sollte hier je Werbung erscheinen, dann nie über dem Rechner und nie als Empfehlung.</p>
+    <h2>Auf Englisch</h2><p>Jede Seite gibt es auch auf Englisch, für Zugezogene, die in Deutschland ein Haus kaufen, verkaufen oder sanieren und mit Begriffen wie Bedarfsausweis, Sanierungsfahrplan oder Tilgungszuschuss zum ersten Mal zu tun haben.</p>
+    <h2>Schreiben Sie uns</h2><p>Ein Wert hat sich geändert, eine Rechnung weicht von Ihrem Bescheid oder Ausweis ab, eine Regel ist falsch zusammengefasst: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Siehe auch die <a href={route('editorial', lang)}>Redaktionsgrundsätze</a> und das <a href={route('terms', lang)}>Impressum</a>.</p>
+    <p class="text-sm text-navy-700">Werte gelesen am <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'de-DE')}</time>.</p>
+  </div>
+</PageLayout>

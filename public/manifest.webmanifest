@@ -1,0 +1,21 @@
+{
+ "name": "Energieausweis Rechnen",
+ "short_name": "Energieausweis Rechnen",
+ "description": "Energieausweis und Sanierungsförderung nachgerechnet: Gültigkeit, Pflicht, Effizienzklasse, Neuerungen 2027 und Zuschuss von BAFA und KfW. Mit Gesetzesquelle.",
+ "start_url": "/de/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#1F5F4A",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
