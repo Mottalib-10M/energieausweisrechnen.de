@@ -149,6 +149,5 @@ main .prose h2 { padding-bottom: .3rem; border-bottom: 4px solid #E3B23C; }
 main section#faq { background: #F0FAF7; box-shadow: 0 0 0 100vmax #F0FAF7; clip-path: inset(0 -100vmax); padding: 1.5rem 0; }
 footer.pied .text-navy-700, footer.pied .text-navy-800, footer.pied .text-navy-900, footer.pied h2, footer.pied a, footer.pied p, footer.pied summary { color: #f2f2f2; }
 footer.pied .border-navy-200 { border-color: #2c4a3f; }
-footer.pied .text-green-700 { color: #8cd9c0; }
 .hero details, .hero details > div { background: #fff; }
 .hero .rechner-mini { margin-top: .75rem; margin-bottom: 1rem; }
