@@ -8,9 +8,11 @@ Préféré : **energieausweisrechnen.de** ; autres : sanierrechnen.de, energieau
 
 ## État des contrôles
 - `npm run build` : 0 erreur, 62 pages, check-snippets conforme.
-- `npx vitest run` : 191 verts, 2 ignorés (193).
-- `npm run check:statique` : voir section finale.
-- git : dépôt local, un commit, aucun remote.
+- `npx vitest run` : 193/193 verts.
+- `npm run check:statique` : code de sortie 0 (check-motcle 0/42, check-regles 0 KO, trame la plus proche 48 %, 28 sources vivantes, 0 lien vers le portefeuille). 1 avertissement non bloquant : la date de demande BAFA (« bis Ende 2026 / ab 2027 ») reste un réglage avancé pré-rempli, volontairement (on est en novembre 2026).
+- Choix décisifs ≤ 5 options : boutons sans valeur d'avance (`choisir`).
+- Les minis de la factory n'ont pas d'attribut `[data-calc]` (classe `rechner-mini`) : l'exemple est porté par `P.exemple` et la mention d'exemple ; `data-attente` présent sur les invites.
+- git : dépôt local, commit 2e52fae, aucun remote, rien poussé.
 
 ## Paramètres sourcés (lus en entier)
 GModG (gesetze-im-internet.de, §§ 35, 79-88, 98, 108) ; BGBl. 2026 I Nr. 226 (GModG-Änderung, art. 2 au 1.1.2027) ; Richtlinie BEG EM du 17.08.2026 (taux, plafonds par bâtiment et année civile, bonus iSFP/WPB, Fachplanung, 8.6 cumul, 9.2.1 contrat sous réserve) ; KfW-Merkblatt 261 (09/2026 : Tilgungszuschuss par niveau, NH, WPB, SerSan) ; § 35c EStG ; page BAFA Energieberatung Wohngebäude (50 %, 650/850 €, +250 € WEG, 10 ans, 4 ans).
