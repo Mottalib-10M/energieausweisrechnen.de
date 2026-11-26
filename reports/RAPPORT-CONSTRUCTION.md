@@ -8,30 +8,68 @@ Préféré : **energieausweisrechnen.de** ; autres : sanierrechnen.de, energieau
 
 ## État des contrôles
 - `npm run build` : 0 erreur, 62 pages, check-snippets conforme.
-- `npx vitest run` : 193/193 verts.
+- `npx vitest run` : 193/193 verts (194/194 après la relecture).
 - `npm run check:statique` : code de sortie 0 (check-motcle 0/42, check-regles 0 KO, trame la plus proche 48 %, 28 sources vivantes, 0 lien vers le portefeuille). 1 avertissement non bloquant : la date de demande BAFA (« bis Ende 2026 / ab 2027 ») reste un réglage avancé pré-rempli, volontairement (on est en novembre 2026).
 - Choix décisifs ≤ 5 options : boutons sans valeur d'avance (`choisir`).
-- Les minis de la factory n'ont pas d'attribut `[data-calc]` (classe `rechner-mini`) : l'exemple est porté par `P.exemple` et la mention d'exemple ; `data-attente` présent sur les invites.
+- Minis : `data-mini` et, depuis la relecture, `data-calc` ; mention `data-exemple` ou attente `data-attente` sur chacun.
 - git : dépôt local, commit 2e52fae, aucun remote, rien poussé.
 
 ## Paramètres sourcés (lus en entier)
 GModG (gesetze-im-internet.de, §§ 35, 79-88, 98, 108) ; BGBl. 2026 I Nr. 226 (GModG-Änderung, art. 2 au 1.1.2027) ; Richtlinie BEG EM du 17.08.2026 (taux, plafonds par bâtiment et année civile, bonus iSFP/WPB, Fachplanung, 8.6 cumul, 9.2.1 contrat sous réserve) ; KfW-Merkblatt 261 (09/2026 : Tilgungszuschuss par niveau, NH, WPB, SerSan) ; § 35c EStG ; page BAFA Energieberatung Wohngebäude (50 %, 650/850 €, +250 € WEG, 10 ans, 4 ans).
 
-## À relire / non vérifié
-- Critères WPB du BAFA (Infoblatt non lu) ; date de départ exacte du bonus WPB BAFA (« voraussichtlich Q1 2027 ») — le site l'applique à partir du 1.1.2027.
-- Liste des annonces § 87 version 2027 : lue seulement en extrait du BGBl.
-- Montant d'amende § 108 pour § 35 : à relire.
-- Liste BAFA des coûts éligibles (Infoblatt förderfähige Kosten) : non lue.
-- EBW pour 2027 : pas de texte publié lu.
-- Taux d'intérêt KfW 261 : volontairement non cités.
-- Prix des Energieausweise (ADAC, Verbraucherzentrale) : non officiels, marqués « Richtwerte ».
-- Non fait (reporté par le brief) : testeurs naïfs, captures, check:navigateur, Playwright, en-tête à 1 024 px non mesuré en navigateur.
+## Relecture du 2026-11-26 (avant la phase de test)
+
+État : `npm run build` 62 pages, 0 erreur ; `npx vitest run` 194/194 ; `npm run check:statique` code 0 (30 sources vivantes, check-regles 0 KO, check-motcle 0/42). L'avertissement sur la date de demande BAFA a disparu : le champ est supprimé.
+
+### Confirmé sur la source (lu le 2026-11-26)
+- **Amende § 108 pour le § 35** : jusqu'à 50 000 € — § 108 Abs. 1 Nr. 2 (« entgegen § 35 Absatz 1 Satz 1 ») et Abs. 2 Nr. 1 (« Nummer 1 bis 3 und 12 bis 14 ») ; 10 000 € pour les Nr. 15 à 22 (§§ 80, 83, 87, 88). https://www.gesetze-im-internet.de/geg/__108.html ; au 1.1.2027 la numérotation glisse (13 à 15, 16 à 23), montants inchangés (BGBl. 2026 I Nr. 226, Art. 2 Nr. 44).
+- **§ 35** (0,24 W/(m²K), 1.2.2002, deux ans, exception de rentabilité, 19 °C / quatre mois) : https://www.gesetze-im-internet.de/geg/__35.html
+- **§ 87, version 2027** lue en entier dans le PDF du BGBl. (https://www.recht.bund.de/bgbl/1/2026/226/regelungstext.pdf, Art. 2 Nr. 34) : « 1. ob der Energieausweis nach § 81 oder § 82 ausgestellt wurde, 2. das Ausstellungsdatum …, der darin angegebene Jahres-Primärenergiebedarf …, die Energieeffizienzklasse, das Baujahr … und die … wesentlichen Energieträger ». Règle transitoire § 112 Abs. 3 (certificats d'avant le 1.1.2027 : l'ancienne liste de 5 mentions) confirmée. Art. 9 (entrée en vigueur : Art. 2 au 1.1.2027) confirmé.
+- **Art. 2, §§ 79 à 83** (numérique, extension de bail, petit bâtiment « weniger als 50 », monument plus exempté, 2 ans de consommation, 16 kWh, 18 mois, 1,35 / 1,2) : confirmés dans le même PDF.
+- **BEG EM** (BAnz AT 27.08.2026 B1, PDF relu) : 15 %, iSFP + 5 points au-delà du plafond simple avec 30 000 € minimum et 15 ans, plafonds 30/15/8 et 60/30/15 k€, par bâtiment et année civile, Fachplanung 5 000 / 2 000 par logement / 20 000 € à 50 %, cumul 60 %, 9.2.1 contrat sous condition, 9.4.1 délai de 36 mois, validité 21.07.2026 – 31.12.2030, WPB 8.4.3 (5 points, 3 demandes au plus).
+- **EBW** : 50 %, 650 € / 850 €, + 250 € WEG, dix ans, quatre ans — https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html ; la page n'annonce aucun changement pour 2027 et aucune date de fin ; le site n'affirme rien de propre à 2027 pour l'EBW.
+- **KfW 261** (Merkblatt 09/2026, PDF relu) : Denkmal 5 %, EH 85 et 70 0 %, EH 55 5 %, EH 40 10 %, NH + 5, WPB + 10 (sauf Denkmal), SerSan 15 / 5, 150 000 € par logement, Baubegleitung 50 %.
+- **Prix (sources non officielles)** : ADAC, article du 29.07.2026 (50–120, 100–400, 300–500, 500–1 500 €) ; Verbraucherzentrale, Stand 09.10.2025 (« weniger als 70 Euro », « knapp unter 100 Euro »). Affichés comme Richtwerte, avec la date, dans l'outil, le tableau et l'accueil.
+
+### Corrigé selon la source
+1. **Bonus WPB du BAFA** : la Richtlinie dit « ab dem ersten Quartal 2027 », bafa.de « Ab voraussichtlich Q1 2027 » ; ni date ni demande possible. Le site ne l'applique plus : `beg.wpb_in_kraft = false`, le moteur ne l'ajoute à aucun Zuschuss et rend à part `wpbMoeglich`, montré en ligne « Angekündigter Bonus … (nicht mitgerechnet) ». Le champ « Antrag bis Ende 2026 / ab 2027 » est supprimé ; la page et l'outil Fassadendämmung ne comparent plus « 2026 contre 2027 » ; accueil, méthode, FAQ, pages BAFA / Dach / Fenster / iSFP / Effizienzklasse réécrits (« angekündigt, noch nicht beantragbar »). Le jour où le BAFA ouvre le bonus : passer `wpb_in_kraft` à true.
+2. **Critères WPB** : lus dans l'Infoblatt « förderfähige Maßnahmen und Leistungen – Sanieren », Version 11.1 (11/2026), Nr. 1.6 (https://www.bafa.de/SharedDocs/Downloads/DE/Energie/beg_infoblatt_foerderfaehige_kosten_neu.html) : logement = Endenergiebedarf ≥ 300 kWh/(m²·a) ou Bedarfsausweis valide de classe H, calcul d'un an au plus ; variante « Baujahr ≤ 1957, enveloppe non rénovée » seulement au-delà de 5 logements avec eau chaude centrale. Mis en paramètres (`beg.wpb_kriterien`), FAQ réécrite, la phrase « pas encore lu » retirée. La maison d'exemple (165 kWh) n'est pas un WPB : le tableau le dit.
+3. **Erreur trouvée : « Begehung oder Fotos, neu ab 2027 »**. L'obligation existe déjà (§ 84 Abs. 1 en vigueur, https://www.gesetze-im-internet.de/geg/__84.html) ; l'Art. 2 la déplace au § 83. Corrigé sur l'accueil (tableau, 2 FAQ), les pages 2027, Kosten, Online-Ausweis, Verbrauchsausweis et les outils `online` et `recht2027`.
+4. **Annonces § 87 dès 2027** : le site disait que date et Primärenergiebedarf « s'ajoutent » ; la nouvelle liste remplace la valeur d'Endenergie. Corrigé (accueil, page 2027, Hausverkauf).
+5. **Prix** : « Ein- oder Zweifamilienhaus » → « Einfamilienhaus » (mot de l'ADAC) ; « Untergrenze seriöser Angebote rund 70 € » (que la Verbraucherzentrale ne dit pas) → ses deux phrases.
+6. **Coûts éligibles** (Infoblatt, Nr. 1.5, 2 et 8) : une section ajoutée à la page Fassadendämmung (matériau et pose, échafaudage, évacuation, enduits et peinture nécessaires ; en Eigenleistung le matériau seul).
+7. Chiffres en dur passés en paramètres : délai de 36 mois (`beg.bewilligung_monate`), 65 % dans l'outil `vergleich`.
+
+### Retiré
+- Le champ « Antrag gestellt » et l'hypothèse « demande en avril 2027 ».
+- La ligne « Aussteller / Begehung » des tableaux « ce qui change en 2027 » (rien ne change).
+
+### Défauts trouvés à la lecture du HTML, corrigés
+- Outil Hausverkauf : « 4 étapes » dont une concerne l'acheteur, et « chaque étape » passible d'amende → 3 étapes, ligne « Für den Käufer ».
+- Outil Pflicht : réglage replié par défaut sur « ab 1.1.2027 » alors qu'on est en 2026 → droit en vigueur le jour du build (outils `pflicht` et `art`).
+- Sigles dans les champs et résultats : « iSFP », « WPB », « QNG », « Serielle Sanierung » → mots simples (« Sanierungsfahrplan », « Sehr schlechtes Haus (Bedarfsausweis Klasse H oder ab 300 kWh je m² im Jahr) », parenthèse d'explication) ; « 0 € (erst ab 30.000 €) » affiché à qui n'a pas de Fahrplan → « 0 € (kein Fahrplan) ».
+- H1 « Fassadendämmung: jetzt oder mit WPB-Bonus? » → « Fassadendämmung: was zahlt das BAFA dazu? ».
+- `data-calc` posé sur chaque mini à côté de `data-mini` (MiniSim, MiniSimAutonome) ; `tests/site-2026-11-26.test.ts` le vérifie dans `dist/`, et `tests/trame-2026-11-26.test.ts` vérifie déjà `data-exemple` ou `data-attente` sur chaque `[data-calc]`.
+- Aucun reste d'un autre site (nom, pays, monnaie, mentions légales) dans les pages lues (accueil + 10 pages en allemand, accueil + 6 en anglais).
+
+### Reste à relire par un humain
+- En-tête à 1 024 px : 5 libellés courts, largeur estimée seulement (pas de navigateur dans cette phase).
+- Les affirmations de droit non chiffrées des FAQ (qui peut délivrer un certificat, § 88 ; numéro d'enregistrement, § 98 ; expert « unabhängig ») n'ont pas été relues phrase par phrase.
+- § 35c EStG et § 52 Abs. 35a EStG : non relus dans cette passe (lus à la construction).
+- Anlage TMA (valeurs U) : non relue dans cette passe.
+- Descriptions meta de 3 pages : « 15 % », « 36 Monate », « 18 Monate » écrits en dur (conformes aux paramètres).
+- energiewechsel.de : page protégée par un contrôle de navigateur, non lue (non contourné). kfw.de/261 a répondu 404 à la lecture directe mais reste « vivante » pour check-sources ; les chiffres viennent du PDF du Merkblatt.
+- Taux d'intérêt KfW 261 : toujours volontairement non cités.
+- Plan de test : `reports/PLAN-TEST.md`.
 
 ## Ce qui reste
-Achat du domaine (lot de 15), déploiement, DNS, Search Console/Bing, check:navigateur et testeurs naïfs, relectures ci-dessus.
+Achat du domaine (lot de 15), déploiement, DNS, Search Console/Bing, check:navigateur et testeurs naïfs (plan : `reports/PLAN-TEST.md`), points « reste à relire » ci-dessus.
 
 ## Défauts de factory rencontrés
 1. `_trame/new-site.py` l. 174 : l'inscription au registre d'icônes ne se fait que `if cfg.get('flag')` ; le cfg de modèle (copié de steuernselbststaendige.de) n'avait pas `flag` → registre sauté en silence. Corrigé dans mon cfg, ligne `energieausweisrechnen.de de AW` présente.
 2. Symbole « EA » déjà pris par eigenanteilrechner.de (refus correct de `inscrire_icone`) → « AW ».
 3. `_cfg-steuernselbststaendige.de.json` : `langTags.en = "en-DE"` alors que le site publié a `en-GB` ; copié tel quel, il casse 2 tests de trame (format des nombres en anglais : « 2.430 » au lieu de « 2,430 »). Corrigé dans mon cfg et site-config.
 4. Copie d'un site existant : restent à la main HomePage (AbgabenRechner importé en dur), MethodPage, pages légales, embed, `tests/site-*.test.ts` et la charte dans global.css/BaseLayout — rien ne le signale avant le build/tests.
+5. (relecture) `MiniSim.tsx` / `MiniSimAutonome.tsx` du modèle portent `data-mini` mais pas `data-calc`, alors que le brief de construction parle de « chaque `[data-calc]` » : deux noms pour le même outil ; ajouté ici dans le site, à reporter dans `_trame/_template`.
+6. (relecture) Outil « verdict » : un choix par bouton (`choisir`) ne compte pas comme saisie, donc après le clic l'outil affiche encore « Geben Sie Ihre eigenen Angaben ein » tant qu'un autre champ n'est pas modifié ; le plan de test tape donc toujours une valeur après le clic. À revoir dans la trame si les testeurs butent dessus.
+7. (relecture) WebFetch ne lit pas le texte des PDF officiels (BGBl., Bundesanzeiger, BAFA, KfW) : il a fallu extraire le texte du fichier enregistré avec pypdf ; `pdftotext` n'est pas installé.

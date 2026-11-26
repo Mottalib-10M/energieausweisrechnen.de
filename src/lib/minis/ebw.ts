@@ -4,7 +4,7 @@ import { weFeld } from './_beg';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Was zahlt das BAFA für Ihre Energieberatung?', 'What BAFA pays for your energy advice'),
-  cta: T(l, 'Lohnt sich der iSFP?', 'Is the iSFP worth it?'),
+  cta: T(l, 'Lohnt sich der Sanierungsfahrplan?', 'Is the roadmap worth it?'),
   exemple: P.exemple.description[l],
   inputs: [
     { id: 'honorar', label: T(l, 'Honorar des Energieberaters (brutto)', 'Adviser’s fee (gross)'), def: P.exemple.valeurs.honorar, unit: '€', max: 100000 },

@@ -74,9 +74,10 @@ export function hoechstgrenze(we: number, mitIsfp: boolean) {
 
 /**
  * BEG EM 8.4.1–8.4.3 : Zuschuss Gebäudehülle + Anlagentechnik (hors chauffage). iSFP-Bonus seulement sur la part au-delà
- * du plafond sans iSFP, si ce plafond est atteint ; WPB-Bonus (2027) sur la part Dämmung, au prorata du plafond.
+ * du plafond sans iSFP, si ce plafond est atteint. WPB-Bonus (8.4.3) : annoncé « ab dem ersten Quartal 2027 », pas encore
+ * ouvert par le BAFA → `wpbMoeglich` montré à part, jamais dans `zuschuss` tant que `beg.wpb_in_kraft` est faux.
  */
-export function begZuschuss(a: { daemmung: number; fenster: number; anlage: number; we: number; isfp: boolean; wpb: boolean; antrag: string; bereits?: number }) {
+export function begZuschuss(a: { daemmung: number; fenster: number; anlage: number; we: number; isfp: boolean; wpb: boolean; bereits?: number }) {
   const posten = [a.daemmung, a.fenster, a.anlage].map((x) => (x >= B.min_invest ? x : 0));
   const summe = posten[0] + posten[1] + posten[2];
   const schwelle = hoechstgrenze(a.we, false);
@@ -85,10 +86,11 @@ export function begZuschuss(a: { daemmung: number; fenster: number; anlage: numb
   const ff = Math.min(summe, cap);
   const basis = ff * B.satz_huelle;
   const isfpTeil = isfpGilt ? Math.max(0, ff - Math.max(0, schwelle - (a.bereits ?? 0))) * B.isfp_bonus : 0;
-  const wpbGilt = a.wpb && a.isfp && a.antrag >= B.wpb_ab;
-  const wpbTeil = wpbGilt && summe > 0 ? ff * (posten[0] / summe) * B.wpb_bonus : 0;
+  const wpbMoeglich = a.wpb && a.isfp && summe > 0 ? ff * (posten[0] / summe) * B.wpb_bonus : 0;
+  const wpbGilt = B.wpb_in_kraft && wpbMoeglich > 0;
+  const wpbTeil = wpbGilt ? wpbMoeglich : 0;
   const zuschuss = basis + isfpTeil + wpbTeil;
-  return { summe, schwelle, cap, foerderfaehig: ff, basis, isfpTeil, isfpGilt, wpbTeil, wpbGilt, zuschuss, eigen: summe - zuschuss, ungenutzt: posten.filter((x, i) => x === 0 && [a.daemmung, a.fenster, a.anlage][i] > 0).length };
+  return { summe, schwelle, cap, foerderfaehig: ff, basis, isfpTeil, isfpGilt, wpbTeil, wpbGilt, wpbMoeglich, zuschuss, eigen: summe - zuschuss, ungenutzt: posten.filter((x, i) => x === 0 && [a.daemmung, a.fenster, a.anlage][i] > 0).length };
 }
 
 /** BAFA EBW : 50 % du honoraire, plafonné (650 € 1–2 WE, 850 € dès 3 WE), + 250 € WEG. */

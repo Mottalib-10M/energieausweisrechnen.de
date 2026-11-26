@@ -17,12 +17,12 @@ export default (l: L): MiniSpec => {
     run: (v) => {
       const typ = FENSTER_TYPEN[v.typ - 1] ?? 'fenster';
       const c = fensterOk(typ, v.uw);
-      const z = begZuschuss({ daemmung: 0, fenster: c.ok ? v.kosten : 0, anlage: 0, we: P.exemple.valeurs.we, isfp: v.isfp === 1, wpb: false, antrag: '2026-12-01' });
+      const z = begZuschuss({ daemmung: 0, fenster: c.ok ? v.kosten : 0, anlage: 0, we: P.exemple.valeurs.we, isfp: v.isfp === 1, wpb: false });
       return {
         verdict: true,
         head: [T(l, 'Förderfähig', 'Eligible'), c.ok ? T(l, `Ja: ${eur(z.zuschuss, l)} Zuschuss`, `Yes: ${eur(z.zuschuss, l)} grant`) : T(l, 'Nein: Uw zu hoch', 'No: Uw too high')],
         rows: [[T(l, 'Uw höchstens', 'Uw at most'), `${num(c.umax, l, 2)} W/(m²K)`], [T(l, 'Ihr Wert', 'Your value'), `${num(v.uw, l, 2)} W/(m²K)`], [T(l, 'Eigenanteil', 'Your share'), eur(v.kosten - z.zuschuss, l)]],
-        note: T(l, 'Der WPB-Bonus ab 2027 gilt nur für Dämmung, nicht für Fenster.', 'The 2027 WPB bonus covers insulation only, not windows.'),
+        note: T(l, 'Der angekündigte Zusatzbonus für sehr schlechte Häuser (WPB-Bonus) gilt nur für Dämmung, nicht für Fenster.', 'The announced extra bonus for very poor houses (WPB bonus) covers insulation only, not windows.'),
         sources: T(l, 'Technische Mindestanforderungen zur BEG EM (BAnz AT 27.08.2026 B1); ', 'Technical minimum requirements of the BEG EM (Federal Gazette 27.08.2026 B1); ') + BEG_QUELLE(l),
       };
     },

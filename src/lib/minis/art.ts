@@ -1,5 +1,5 @@
 import { ausweisArt, P, type Nutzung } from '../engine';
-import { T, type L } from './_kit';
+import { T, heute, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 const NU: Nutzung[] = ['wohn', 'gemischt', 'nwg'];
 export default (l: L): MiniSpec => ({
@@ -11,7 +11,7 @@ export default (l: L): MiniSpec => ({
     { id: 'we', label: T(l, 'Wohnungen im Haus', 'Homes in the building'), def: P.exemple.valeurs.we, max: 500 },
     { id: 'vor1977', label: T(l, 'Bauantrag vor dem 1.11.1977?', 'Planning application before 1 Nov 1977?'), def: 1, options: [{ value: '1', label: T(l, 'Ja', 'Yes') }, { value: '0', label: T(l, 'Nein', 'No') }] },
     { id: 'wschv', label: T(l, 'Auf Stand der Wärmeschutzverordnung 1977 gebracht?', 'Upgraded to the 1977 insulation standard?'), def: 0, options: [{ value: '0', label: T(l, 'Nein', 'No') }, { value: '1', label: T(l, 'Ja', 'Yes') }], avance: true },
-    { id: 'neu', label: T(l, 'Ausstellung', 'Issue date'), def: 0, options: [{ value: '0', label: T(l, 'bis 31.12.2026', 'by 31 Dec 2026') }, { value: '1', label: T(l, 'ab 1.1.2027', 'from 1 Jan 2027') }] },
+    { id: 'neu', label: T(l, 'Ausstellung', 'Issue date'), def: heute() >= P.recht.in_kraft_art2 ? 1 : 0, options: [{ value: '0', label: T(l, 'bis 31.12.2026', 'by 31 Dec 2026') }, { value: '1', label: T(l, 'ab 1.1.2027', 'from 1 Jan 2027') }] },
   ],
   run: (v) => {
     if (!v.nutzung) return { head: ['', ''], rows: [], vide: true };

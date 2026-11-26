@@ -1,28 +1,30 @@
 import { begZuschuss, P } from '../engine';
 import { T, eur, type L } from './_kit';
-import { weFeld, BEG_QUELLE } from './_beg';
+import { weFeld, wpbFeld, WPB_HINWEIS, BEG_QUELLE } from './_beg';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
-  title: T(l, 'Fassade dämmen: jetzt oder mit WPB-Bonus 2027?', 'Insulate the façade now or with the 2027 WPB bonus?'),
+  title: T(l, 'Fassade dämmen: Ihr Zuschuss heute, und was angekündigt ist', 'Façade insulation: your grant today, and what is announced'),
   cta: T(l, 'Gesamten Zuschuss berechnen', 'Work out the whole grant'),
   exemple: P.exemple.description[l],
   inputs: [
     { id: 'daemmung', label: T(l, 'Kosten Fassadendämmung brutto', 'Façade insulation cost incl. VAT'), def: P.exemple.valeurs.daemmung, unit: '€', max: 10000000 },
     { id: 'isfp', label: T(l, 'Sanierungsfahrplan vorhanden?', 'Roadmap in place?'), def: 1, options: [{ value: '1', label: T(l, 'Ja', 'Yes') }, { value: '0', label: T(l, 'Nein', 'No') }] },
-    { id: 'wpb', label: T(l, 'Gehört das Haus zu den Worst Performing Buildings?', 'Is it a worst performing building?'), def: 1, options: [{ value: '1', label: T(l, 'Ja, laut Energieberater', 'Yes, per the adviser') }, { value: '0', label: T(l, 'Nein / unklar', 'No / unclear') }] },
+    wpbFeld(l),
     weFeld(l, true),
   ],
   run: (v) => {
-    const a = { daemmung: v.daemmung, fenster: 0, anlage: 0, we: v.we, isfp: v.isfp === 1, wpb: v.wpb === 1 };
-    const jetzt = begZuschuss({ ...a, antrag: '2026-12-01' });
-    const spaeter = begZuschuss({ ...a, antrag: '2027-04-01' });
-    const plus = spaeter.zuschuss - jetzt.zuschuss;
+    const z = begZuschuss({ daemmung: v.daemmung, fenster: 0, anlage: 0, we: v.we, isfp: v.isfp === 1, wpb: v.wpb === 1 });
     return {
-      verdict: true,
-      head: [T(l, 'Warten auf 2027 bringt', 'Waiting for 2027 adds'), eur(plus, l)],
-      rows: [[T(l, 'Antrag 2026', 'Apply in 2026'), eur(jetzt.zuschuss, l)], [T(l, 'Antrag ab Bonusstart 2027', 'Apply once the 2027 bonus starts'), eur(spaeter.zuschuss, l)]],
-      alert: plus > 0 ? T(l, 'Der Start ist für das erste Quartal 2027 angekündigt, ein genaues Datum gibt es noch nicht: erst beantragen, dann Vertrag unterschreiben.', 'The start is announced for Q1 2027 without an exact date: apply first, then sign.') : T(l, 'Ohne iSFP oder ohne WPB-Einstufung bringt Warten nichts.', 'Without an iSFP or a WPB rating, waiting gains nothing.'),
-      sources: BEG_QUELLE(l),
+      head: [T(l, 'BAFA-Zuschuss nach heutigem Stand', 'BAFA grant as things stand'), eur(z.zuschuss, l)],
+      rows: [
+        [T(l, 'Grundförderung', 'Base grant'), eur(z.basis, l)],
+        [T(l, 'Bonus für den Sanierungsfahrplan', 'Roadmap bonus'), z.isfpGilt ? eur(z.isfpTeil, l) : v.isfp !== 1 ? T(l, '0 € (kein Fahrplan)', '€0 (no roadmap)') : T(l, `0 € (erst ab ${eur(z.schwelle, l)} Kosten)`, `€0 (only from ${eur(z.schwelle, l)} of cost)`)],
+        [T(l, 'Angekündigter Bonus für sehr schlechte Häuser (nicht mitgerechnet)', 'Announced bonus for very poor houses (not counted)'), z.wpbMoeglich > 0 ? eur(z.wpbMoeglich, l) : T(l, 'keiner', 'none')],
+        [T(l, 'Ihr Eigenanteil', 'Your share'), eur(z.eigen, l)],
+      ],
+      alert: z.wpbMoeglich > 0 ? WPB_HINWEIS(l) : v.wpb === 1 ? T(l, 'Der angekündigte Bonus für sehr schlechte Häuser setzt einen Sanierungsfahrplan voraus.', 'The announced bonus for very poor houses requires a renovation roadmap.') : undefined,
+      note: T(l, 'Wer auf den Bonus warten will: vorher keinen Vertrag ohne Förder-Vorbehalt unterschreiben.', 'If you want to wait for the bonus: do not sign a contract without a grant condition first.'),
+      sources: BEG_QUELLE(l) + T(l, ' (Webseite gelesen am 26.11.2026)', ' (website read 26 Nov 2026)'),
     };
   },
 });

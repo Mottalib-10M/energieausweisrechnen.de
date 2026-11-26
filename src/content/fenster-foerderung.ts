@@ -8,7 +8,7 @@ const tab = (H: Helpers) => {
     : [['Windows, balcony and patio doors', T.fenster], ['Roof windows', T.dachfenster], ['Step-free or burglar-resistant windows', T.fenster_barrierearm], ['Upgrading existing windows', T.fenster_ertuechtigung], ['Windows in listed buildings', T.fenster_denkmal], ['Outer doors', T.tuer]];
   return H.table(de ? ['Bauteil', 'U-Wert höchstens W/(m²K)'] : ['Element', 'U value at most W/(m²K)'], rows.map(([a, b]) => [a, H.num(b, 2)]), de ? 'Technische Mindestanforderungen BEG EM' : 'BEG EM technical minimum requirements', ['l', 'r']);
 };
-const bsp = (H: Helpers) => H.M.begZuschuss({ daemmung: 0, fenster: H.P.exemple.valeurs.fenster, anlage: 0, we: H.P.exemple.valeurs.we, isfp: false, wpb: false, antrag: '2026-12-01' });
+const bsp = (H: Helpers) => H.M.begZuschuss({ daemmung: 0, fenster: H.P.exemple.valeurs.fenster, anlage: 0, we: H.P.exemple.valeurs.we, isfp: false, wpb: false });
 
 export default defineGuide({
   id: 'fenster-foerderung',
@@ -32,7 +32,7 @@ export default defineGuide({
       { q: 'Wo finde ich den Uw-Wert?', a: 'Im Angebot oder in der technischen Beschreibung des Fensterbauers, meist als Uw mit dem Zusatz W/(m²K). Achten Sie darauf, dass es der Wert für das ganze Fenster ist und nicht der Ug-Wert der Verglasung. Der Ug-Wert ist immer besser als der Uw-Wert, weil der Rahmen mehr Wärme verliert als das Glas.' },
       { q: 'Muss ich auch die Wand dämmen, wenn ich Fenster tausche?', a: 'Für den Zuschuss nicht. Der Energieeffizienz-Experte muss aber prüfen, dass nach dem Tausch kein Schimmel droht. Sind die neuen Fenster deutlich dichter und besser gedämmt als die Wand, kann ein Lüftungskonzept nötig sein. Das gehört zur technischen Projektbeschreibung des Antrags.' },
       { q: 'Werden auch Haustüren gefördert?', a: `Ja, Außentüren gehören zu den förderfähigen Maßnahmen an der Hülle. Für sie gilt ein eigener Höchstwert von ${H.num(H.P.tma.tuer, 2)} W/(m²K). Eine Haustür allein erreicht die Mindestinvestition von ${H.eur(H.P.beg.min_invest)} leicht; der Antrag läuft wie bei Fenstern über einen Energieeffizienz-Experten, der die technische Projektbeschreibung erstellt.` },
-      { q: 'Lohnt es sich, auf den WPB-Bonus 2027 zu warten?', a: 'Für Fenster nicht. Der Bonus für Worst Performing Buildings gilt nach der Richtlinie nur für Dämmmaßnahmen. Wer Fenster und Fassade zusammen plant, kann aber die Fassade erst 2027 beantragen und die Fenster schon vorher, sofern die Reihenfolge technisch passt und die Anschlüsse an die spätere Dämmung bedacht sind.' },
+      { q: 'Lohnt es sich, auf den WPB-Bonus 2027 zu warten?', a: 'Für Fenster nicht. Der Bonus für Worst Performing Buildings gilt nach der Richtlinie nur für Dämmmaßnahmen. Wer Fenster und Fassade zusammen plant, kann aber die Fassade erst beantragen, wenn der Bonus gestartet ist, und die Fenster schon vorher, sofern die Reihenfolge technisch passt und die Anschlüsse an die spätere Dämmung bedacht sind.' },
     ],
     body: (H) => `<h2>Die Mindestwerte</h2>
 ${tab(H)}
@@ -40,7 +40,7 @@ ${tab(H)}
 <h2>Was förderfähig ist</h2>
 <p>Gefördert werden die Fenster selbst, der Einbau und die Arbeiten, die für den fachgerechten Einbau notwendig sind. Welche Nebenkosten im Einzelnen dazugehören, regelt die Liste der förderfähigen Kosten des BAFA; fragen Sie im Zweifel den Energieeffizienz-Experten. Die Mindestinvestition beträgt ${H.eur(H.P.beg.min_invest)}. Die Kosten zählen zur jährlichen Höchstgrenze für Einzelmaßnahmen, bei einem Einfamilienhaus ${H.eur(H.P.beg.hoechst[0])}, mit Sanierungsfahrplan ${H.eur(H.P.beg.hoechst_isfp[0])}. Den Zuschuss für Fenster zusammen mit Dämmung rechnet ${H.a('bafa-foerderung', 'der BAFA-Rechner')}.</p>
 <h2>Kein WPB-Bonus für Fenster</h2>
-<p>Das ${H.src('bafaHuelle', 'BAFA')} beschreibt den Bonus für Worst Performing Buildings ab 2027 als Bonus auf Dämmung. Fenster sind davon ausgenommen. Für sie bleibt es bei der Grundförderung und, ab der Mindestsumme, beim iSFP-Bonus.</p>
+<p>Das ${H.src('bafaHuelle', 'BAFA')} beschreibt den für das erste Quartal 2027 angekündigten Bonus für Worst Performing Buildings als Bonus auf Dämmung. Fenster sind davon ausgenommen. Für sie bleibt es bei der Grundförderung und, ab der Mindestsumme, beim iSFP-Bonus.</p>
 <h2>Zuschuss oder Steuerbonus</h2>
 <p>Wer selbst im Haus wohnt, kann statt des Zuschusses ${H.pct(H.P.st35c.s[0] + H.P.st35c.s[1] + H.P.st35c.s[2], 0)} der Kosten über drei Jahre von der Einkommensteuer abziehen. Beides für dieselben Fenster geht nicht. Was mehr bringt, vergleicht ${H.a('fenster-austauschen-kosten', 'der Rechner zum Fenstertausch')}. Die Begleitung durch den Experten wird zusätzlich gefördert, siehe ${H.a('energieberater-kosten', 'Energieberater-Kosten')}.</p>`,
   },
@@ -57,7 +57,7 @@ ${tab(H)}
       { q: 'Where do I find the Uw value?', a: 'In the quote or the window maker’s technical description, usually as Uw with the unit W/(m²K). Make sure it is the value for the whole window, not the Ug value of the glazing. The Ug value is always better than the Uw value, because the frame loses more heat than the glass.' },
       { q: 'Must I insulate the wall when replacing windows?', a: 'Not for the grant. But the energy efficiency expert must check that no mould risk arises after the replacement. If the new windows are much tighter and better insulated than the wall, a ventilation concept may be needed. That is part of the technical project description in the application.' },
       { q: 'Are front doors funded too?', a: `Yes, outer doors are eligible envelope measures. They have their own maximum of ${H.num(H.P.tma.tuer, 2)} W/(m²K). A front door alone easily reaches the €${H.num(H.P.beg.min_invest)} minimum; the application runs through an energy efficiency expert as for windows, who draws up the technical project description.` },
-      { q: 'Is it worth waiting for the 2027 WPB bonus?', a: 'Not for windows. Under the guideline the worst performing building bonus applies only to insulation. If you plan windows and façade together, you can apply for the façade in 2027 and the windows earlier, provided the sequence works technically and the junctions with the later insulation are planned.' },
+      { q: 'Is it worth waiting for the 2027 WPB bonus?', a: 'Not for windows. Under the guideline the worst performing building bonus applies only to insulation. If you plan windows and façade together, you can apply for the façade once the bonus has started and for the windows earlier, provided the sequence works technically and the junctions with the later insulation are planned.' },
     ],
     body: (H) => `<h2>Window grant: the minimum values</h2>
 ${tab(H)}
@@ -65,7 +65,7 @@ ${tab(H)}
 <h2>What is eligible</h2>
 <p>Funding covers the windows themselves, installation and the work needed to fit them properly. Which ancillary costs are included in detail is set by BAFA’s list of eligible costs; ask the energy efficiency expert if unsure. The minimum spend is €${H.num(H.P.beg.min_invest)}. Costs count towards the annual ceiling for individual measures, €${H.num(H.P.beg.hoechst[0])} for a detached house or €${H.num(H.P.beg.hoechst_isfp[0])} with a roadmap. The grant for windows combined with insulation is calculated by ${H.a('bafa-foerderung', 'the BAFA tool')}.</p>
 <h2>No WPB bonus for windows</h2>
-<p>${H.src('bafaHuelle', 'BAFA')} describes the worst performing building bonus from 2027 as a bonus on insulation. Windows are excluded. They keep the base grant and, above the minimum, the iSFP bonus.</p>
+<p>${H.src('bafaHuelle', 'BAFA')} describes the worst performing building bonus, announced for the first quarter of 2027, as a bonus on insulation. Windows are excluded. They keep the base grant and, above the minimum, the iSFP bonus.</p>
 <h2>Grant or tax credit</h2>
 <p>Owner-occupiers can instead deduct ${H.pct(H.P.st35c.s[0] + H.P.st35c.s[1] + H.P.st35c.s[2], 0)} of the cost from income tax over three years. Both for the same windows is not possible. Which pays more is compared by ${H.a('fenster-austauschen-kosten', 'the window replacement tool')}. Supervision by the expert is funded on top, see ${H.a('energieberater-kosten', 'energy adviser costs')}.</p>`,
   },

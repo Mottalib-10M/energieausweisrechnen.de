@@ -1,5 +1,5 @@
 import { kfw261, begZuschuss, P, type Stufe } from '../engine';
-import { T, eur, type L } from './_kit';
+import { T, eur, pct, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 const ST: Stufe[] = ['85', '70', '55', '40'];
 export default (l: L): MiniSpec => ({
@@ -14,13 +14,13 @@ export default (l: L): MiniSpec => ({
   run: (v) => {
     const we = P.exemple.valeurs.we;
     const k = kfw261({ stufe: ST[v.stufe - 1] ?? '55', nh: false, wpb: false, sersan: false, kredit: v.kosten, we });
-    const b = begZuschuss({ daemmung: v.kosten, fenster: 0, anlage: 0, we, isfp: v.isfp === 1, wpb: false, antrag: '2026-12-01' });
+    const b = begZuschuss({ daemmung: v.kosten, fenster: 0, anlage: 0, we, isfp: v.isfp === 1, wpb: false });
     const kfw = k.zuschuss > b.zuschuss;
     return {
       verdict: true,
       head: [T(l, 'Mehr Zuschuss bringt', 'Bigger grant'), kfw ? 'KfW 261' : T(l, 'BAFA-Einzelmaßnahmen', 'BAFA single measures')],
       rows: [[T(l, 'KfW 261 Tilgungszuschuss', 'KfW 261 repayment grant'), eur(k.zuschuss, l)], [T(l, 'BAFA-Zuschuss (Hülle)', 'BAFA grant (envelope)'), eur(b.zuschuss, l)]],
-      note: T(l, 'Beides für dieselben Kosten geht nicht. Das Effizienzhaus verlangt meist auch eine neue Heizung mit mindestens 65 % erneuerbarer Wärme, die hier nicht gerechnet ist.', 'You cannot claim both for the same cost. An efficiency house usually also needs heating with at least 65% renewable heat, not counted here.'),
+      note: T(l, `Beides für dieselben Kosten geht nicht. Das Effizienzhaus verlangt meist auch eine neue Heizung mit mindestens ${pct(P.kfw261.ee_anteil, l, 0)} erneuerbarer Wärme, die hier nicht gerechnet ist.`, `You cannot claim both for the same cost. An efficiency house usually also needs heating with at least ${pct(P.kfw261.ee_anteil, l, 0)} renewable heat, not counted here.`),
       sources: T(l, 'Richtlinie BEG EM, Nr. 8.6; KfW-Merkblatt 261, Stand 09/2026', 'BEG EM guideline, no. 8.6; KfW information sheet 261, 09/2026'),
     };
   },

@@ -36,7 +36,7 @@ export default defineGuide({
     ],
     body: (H) => `<h2>Die Sätze seit September 2026</h2>
 ${tab(H)}
-<p>Die Werte stehen im ${H.src('merkblatt261', `KfW-Merkblatt ${P.kfw261.nr}`)}, gültig für Anträge ab dem 24. September 2026. »EE« steht für die Erneuerbare-Energien-Klasse, die jede Stufe voraussetzt, »NH« für die Nachhaltigkeitsklasse mit Zertifikat nach dem Qualitätssiegel Nachhaltiges Gebäude Plus. Der WPB-Bonus gilt nicht für das Denkmal, die Boni sind untereinander kumulierbar.</p>
+<p>Die Werte stehen im ${H.src('merkblatt261', `KfW-Merkblatt ${P.kfw261.nr}`)}, gültig für Anträge ab dem 24. September 2026. »EE« steht für die Erneuerbare-Energien-Klasse, die jede Stufe voraussetzt, »NH« für die Nachhaltigkeitsklasse mit Zertifikat nach dem Qualitätssiegel Nachhaltiges Gebäude Plus. »WPB« steht für Worst Performing Building, ein sehr schlechtes Haus (Bedarfsausweis Klasse ${P.beg.wpb_kriterien.klasse} oder Endenergiebedarf ab ${P.beg.wpb_kriterien.endenergie_ab} kWh/(m²·a)); »SerSan« für die serielle Sanierung mit vorgefertigten Fassaden- oder Dachelementen. Der WPB-Bonus gilt nicht für das Denkmal, die Boni sind untereinander kumulierbar.</p>
 <h2>Wie der Zuschuss wirkt</h2>
 <p>Der Tilgungszuschuss wird auf den bewilligten Kreditbetrag berechnet und nach Nachweis der erreichten Stufe der Restschuld gutgeschrieben. Er verkürzt also die Laufzeit oder senkt die Raten; ausgezahlt wird er nicht. Im Beispiel mindert ein Zuschuss von ${H.eur(bsp(H).zuschuss)} den Kredit von ${H.eur(bsp(H).kredit)} auf ${H.eur(bsp(H).rest)}. Für Fachplanung und Baubegleitung gibt es zusätzlich ${H.pct(H.P.kfw261.bb_satz, 0)} als Tilgungszuschuss, siehe ${H.a('energieberater-kosten', 'Energieberater-Kosten')}.</p>
 <h2>Voraussetzungen</h2>
@@ -61,7 +61,7 @@ ${tab(H)}
     ],
     body: (H) => `<h2>The rates since September 2026</h2>
 ${tab(H)}
-<p>The figures are in ${H.src('merkblatt261', `KfW information sheet ${P.kfw261.nr}`)}, valid for applications from 24 September 2026. “EE” stands for the renewable energy class every level requires; “NH” for the sustainability class with a certificate under the Sustainable Building Plus quality seal. The WPB bonus does not apply to listed buildings, and the bonuses can be combined.</p>
+<p>The figures are in ${H.src('merkblatt261', `KfW information sheet ${P.kfw261.nr}`)}, valid for applications from 24 September 2026. “EE” stands for the renewable energy class every level requires; “NH” for the sustainability class with a certificate under the Sustainable Building Plus quality seal. “WPB” stands for worst performing building, a very poor house (demand certificate class ${P.beg.wpb_kriterien.klasse} or final energy demand of ${P.beg.wpb_kriterien.endenergie_ab} kWh/(m²·a) or more); “Serial” for serial renovation with prefabricated façade or roof elements. The WPB bonus does not apply to listed buildings, and the bonuses can be combined.</p>
 <h2>How the grant works</h2>
 <p>The repayment grant is calculated on the approved loan amount and credited against the outstanding balance once the level is proven. It shortens the term or lowers the instalments; it is not paid out. In the example a €${H.num(bsp(H).zuschuss)} grant reduces the €${H.num(bsp(H).kredit)} loan to €${H.num(bsp(H).rest)}. Specialist planning and site supervision get an additional ${H.pct(H.P.kfw261.bb_satz, 0)} as a repayment grant, see ${H.a('energieberater-kosten', 'energy adviser costs')}.</p>
 <h2>Conditions</h2>

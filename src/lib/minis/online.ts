@@ -17,14 +17,14 @@ export default (l: L): MiniSpec => ({
     const probleme: Array<[string, string]> = [];
     if (!v.aussteller) probleme.push([T(l, 'Aussteller', 'Issuer'), T(l, `muss berechtigt sein; sonst bis ${eur(P.recht.bussgeld_ausweis, l)} Bußgeld für den Aussteller`, `must be qualified; otherwise up to ${eur(P.recht.bussgeld_ausweis, l)} fine for the issuer`)]);
     if (!v.register) probleme.push([T(l, 'Registriernummer', 'Registration number'), T(l, 'Pflichtangabe; ohne sie ist der Ausweis nicht korrekt ausgestellt', 'mandatory; without it the certificate is defective')]);
-    if (!v.fotos) probleme.push([T(l, 'Begehung oder Fotos', 'Visit or photos'), T(l, 'ab 1.1.2027 vorgeschrieben', 'required from 1 Jan 2027')]);
+    if (!v.fotos) probleme.push([T(l, 'Begehung oder Fotos', 'Visit or photos'), T(l, 'gesetzlich vorgeschrieben', 'required by law')]);
     if (!v.artok) probleme.push([T(l, 'Ausweistyp', 'Type'), T(l, 'falscher Typ = Vorlagepflicht nicht erfüllt', 'wrong type = duty not met')]);
     if (v.preis > 0 && v.preis < P.preise.vz_billig) probleme.push([T(l, 'Preis', 'Price'), T(l, `unter ${eur(P.preise.vz_billig, l)}: Warnzeichen der Verbraucherzentrale`, `below ${eur(P.preise.vz_billig, l)}: consumer advice warning sign`)]);
     return {
       verdict: true,
       head: [T(l, 'Schwachstellen', 'Weak points'), probleme.length ? `${probleme.length}` : T(l, 'keine gefunden', 'none found')],
       rows: probleme.length ? probleme : [[T(l, 'Ergebnis', 'Result'), T(l, 'Angaben vollständig', 'details complete')]],
-      sources: T(l, '§§ 83, 85, 88, 98, 108 GModG; Verbraucherzentrale, Stand 09.10.2025', 'ss. 83, 85, 88, 98, 108 GModG; consumer advice centre, 9 Oct 2025'),
+      sources: T(l, '§§ 83, 84, 85, 88, 98, 108 GModG; Verbraucherzentrale, Stand 09.10.2025', 'ss. 83, 84, 85, 88, 98, 108 GModG; consumer advice centre, 9 Oct 2025'),
     };
   },
 });

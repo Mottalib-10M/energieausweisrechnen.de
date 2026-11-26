@@ -43,23 +43,25 @@ describe('BEG EM', () => {
     expect(M.hoechstgrenze(8, false)).toBe(30000 + 5 * 15000 + 2 * 8000); expect(M.hoechstgrenze(1, true)).toBe(60000);
   });
   it('iSFP-Bonus nur auf den Teil über 30 000 € (BAFA-Beispiel)', () => {
-    const z = M.begZuschuss({ daemmung: 38000, fenster: 18000, anlage: 0, we: 1, isfp: true, wpb: false, antrag: '2026-12-01' });
+    const z = M.begZuschuss({ daemmung: 38000, fenster: 18000, anlage: 0, we: 1, isfp: true, wpb: false });
     expect(z.foerderfaehig).toBe(56000); expect(z.basis).toBe(8400); expect(z.isfpTeil).toBeCloseTo(1300); expect(z.zuschuss).toBeCloseTo(9700);
-    const o = M.begZuschuss({ daemmung: 38000, fenster: 18000, anlage: 0, we: 1, isfp: false, wpb: false, antrag: '2026-12-01' });
+    const o = M.begZuschuss({ daemmung: 38000, fenster: 18000, anlage: 0, we: 1, isfp: false, wpb: false });
     expect(o.zuschuss).toBe(4500);
-    const u = M.begZuschuss({ daemmung: 20000, fenster: 0, anlage: 0, we: 1, isfp: true, wpb: false, antrag: '2026-12-01' });
+    const u = M.begZuschuss({ daemmung: 20000, fenster: 0, anlage: 0, we: 1, isfp: true, wpb: false });
     expect(u.isfpTeil).toBe(0); expect(u.zuschuss).toBe(3000);
     // 3 WE : Mindestinvestition 60 000 €
-    expect(M.begZuschuss({ daemmung: 59000, fenster: 0, anlage: 0, we: 3, isfp: true, wpb: false, antrag: '2026-12-01' }).isfpGilt).toBe(false);
+    expect(M.begZuschuss({ daemmung: 59000, fenster: 0, anlage: 0, we: 3, isfp: true, wpb: false }).isfpGilt).toBe(false);
   });
-  it('WPB-Bonus ab 2027, nur Dämmung, nur mit iSFP', () => {
+  it('WPB-Bonus : annoncé, pas ouvert → montré à part, jamais dans le Zuschuss', () => {
     const a = { daemmung: 20000, fenster: 0, anlage: 0, we: 1, isfp: true, wpb: true };
-    expect(M.begZuschuss({ ...a, antrag: '2026-12-01' }).wpbTeil).toBe(0);
-    expect(M.begZuschuss({ ...a, antrag: '2027-03-01' }).wpbTeil).toBeCloseTo(1000);
-    expect(M.begZuschuss({ ...a, isfp: false, antrag: '2027-03-01' }).wpbTeil).toBe(0);
+    const z = M.begZuschuss(a);
+    expect(P.beg.wpb_in_kraft).toBe(false);
+    expect(z.wpbTeil).toBe(0); expect(z.wpbMoeglich).toBeCloseTo(1000); expect(z.zuschuss).toBe(3000);
+    expect(M.begZuschuss({ ...a, isfp: false }).wpbMoeglich).toBe(0);
+    expect(M.begZuschuss({ ...a, fenster: 20000 }).wpbMoeglich).toBeCloseTo(1000); // Dämmung seulement : la part des fenêtres ne compte pas
   });
   it('Mindestinvestition 300 €', () => {
-    expect(M.begZuschuss({ daemmung: 0, fenster: 299, anlage: 0, we: 1, isfp: false, wpb: false, antrag: '2026-12-01' }).zuschuss).toBe(0);
+    expect(M.begZuschuss({ daemmung: 0, fenster: 299, anlage: 0, we: 1, isfp: false, wpb: false }).zuschuss).toBe(0);
   });
   it('EBW und Fachplanung', () => {
     expect(M.ebw(1600, 1, false).zuschuss).toBe(650); expect(M.ebw(1000, 1, false).zuschuss).toBe(500);

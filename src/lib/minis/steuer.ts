@@ -11,7 +11,7 @@ export default (l: L): MiniSpec => ({
     { id: 'isfp', label: T(l, 'Sanierungsfahrplan vorhanden?', 'Roadmap in place?'), def: 0, options: [{ value: '0', label: T(l, 'Nein', 'No') }, { value: '1', label: T(l, 'Ja', 'Yes') }], avance: true },
   ],
   run: (v) => {
-    const z = begZuschuss({ daemmung: 0, fenster: v.kosten, anlage: 0, we: P.exemple.valeurs.we, isfp: v.isfp === 1, wpb: false, antrag: '2026-12-01' });
+    const z = begZuschuss({ daemmung: 0, fenster: v.kosten, anlage: 0, we: P.exemple.valeurs.we, isfp: v.isfp === 1, wpb: false });
     const s = v.selbst ? steuerbonus(v.kosten) : undefined;
     const besser = s && s.summe > z.zuschuss ? 'steuer' : 'bafa';
     return {

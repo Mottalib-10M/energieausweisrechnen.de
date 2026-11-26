@@ -8,7 +8,7 @@ const bsp = (H: Helpers) => {
     k,
     eh55: H.M.kfw261({ stufe: '55', nh: false, wpb: false, sersan: false, kredit: k, we: V.we }),
     eh70: H.M.kfw261({ stufe: '70', nh: false, wpb: false, sersan: false, kredit: k, we: V.we }),
-    bafa: H.M.begZuschuss({ daemmung: k, fenster: 0, anlage: 0, we: V.we, isfp: true, wpb: false, antrag: '2026-12-01' }),
+    bafa: H.M.begZuschuss({ daemmung: k, fenster: 0, anlage: 0, we: V.we, isfp: true, wpb: false }),
   };
 };
 

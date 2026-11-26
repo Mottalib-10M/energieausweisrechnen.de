@@ -16,11 +16,12 @@ export default (l: L): MiniSpec => ({
     if (v.anzeige) rows.push([T(l, '1. Inserat', '1. Advert'), v.neu ? T(l, 'Art, Ausstellungsdatum, Primärenergiebedarf, Klasse, Baujahr, Energieträger', 'type, issue date, primary energy demand, class, year built, heating fuel') : T(l, 'Art, Endenergiewert, Energieträger, Baujahr, Klasse', 'type, final energy value, heating fuel, year built, class')]);
     rows.push([v.besichtigung ? T(l, '2. Besichtigung', '2. Viewing') : T(l, '2. Ohne Besichtigung', '2. No viewing'), v.besichtigung ? T(l, 'spätestens dort vorlegen oder aushängen', 'show or display it there at the latest') : T(l, 'unverzüglich vorlegen, spätestens auf Verlangen', 'show it promptly, at the latest on request')]);
     rows.push([T(l, '3. Nach dem Kaufvertrag', '3. After the contract'), T(l, 'Ausweis oder Kopie unverzüglich übergeben', 'hand over the certificate or a copy promptly')]);
-    if (!v.neu && v.we <= P.recht.beratung_we_max) rows.push([T(l, 'Bis Ende 2026', 'Up to end-2026'), T(l, 'Käufer muss ein Beratungsgespräch zum Ausweis führen, wenn es kostenlos angeboten wird', 'the buyer must have an advisory talk on the certificate if offered free')]);
+    const schritte = rows.length; // les étapes du vendeur ; la ligne suivante concerne l'acheteur
+    if (!v.neu && v.we <= P.recht.beratung_we_max) rows.push([T(l, 'Für den Käufer, bis Ende 2026', 'For the buyer, up to end-2026'), T(l, 'Käufer muss ein Beratungsgespräch zum Ausweis führen, wenn es kostenlos angeboten wird', 'the buyer must have an advisory talk on the certificate if offered free')]);
     return {
-      head: [T(l, 'Schritte für Sie', 'Steps for you'), `${rows.length}`],
+      head: [T(l, 'Schritte für Sie', 'Steps for you'), `${schritte}`],
       rows,
-      alert: T(l, `Jeder Schritt ist bußgeldbewehrt: bis ${num(P.recht.bussgeld_ausweis, l)} €.`, `Each step carries a fine of up to €${num(P.recht.bussgeld_ausweis, l)}.`),
+      alert: T(l, `Jeder dieser Schritte ist bußgeldbewehrt: bis ${num(P.recht.bussgeld_ausweis, l)} €.`, `Each of these steps carries a fine of up to €${num(P.recht.bussgeld_ausweis, l)}.`),
       sources: T(l, '§ 80 Abs. 4, § 87, § 108 GModG; § 112 Abs. 3 in der Fassung ab 1.1.2027', 'ss. 80(4), 87, 108 GModG; s. 112(3) as from 1 Jan 2027'),
     };
   },

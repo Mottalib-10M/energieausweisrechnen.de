@@ -1,5 +1,5 @@
 {
-  "_lisezmoi": "Paramètres du site (RECETTE §4). Deux époques pour le droit du Energieausweis : jusqu'au 31.12.2026 (GModG Art. 1) et dès le 1.1.2027 (Art. 2, BGBl. 2026 I Nr. 226, Art. 9 Abs. 2). Chaque valeur relue sur la source le 2026-11-26.",
+  "_lisezmoi": "Paramètres du site (RECETTE §4). Deux époques pour le droit du Energieausweis : jusqu'au 31.12.2026 (GModG Art. 1) et dès le 1.1.2027 (Art. 2, BGBl. 2026 I Nr. 226, Art. 9 Abs. 2). Chaque valeur relue sur la source le 2026-11-26. Relecture du 2026-11-26 : WPB-Bonus BAFA non ouvert (wpb_in_kraft=false) ; critères WPB lus dans l'Infoblatt BAFA/KfW Version 11.1 (11/2026).",
   "year": 2026,
   "retrieved_at": "2026-11-26",
   "valid_from": "2026-01-01",
@@ -107,7 +107,6 @@
     "satz_anlage": 0.15,
     "isfp_bonus": 0.05,
     "wpb_bonus": 0.05,
-    "wpb_ab": "2027-01-01",
     "wpb_max_antraege": 3,
     "isfp_jahre": 15,
     "min_invest": 300,
@@ -131,7 +130,18 @@
     "bestand_jahre": 5,
     "richtlinie_ab": "2026-07-21",
     "richtlinie_bis": "2030-12-31",
-    "alt_bis": "2026-07-20"
+    "alt_bis": "2026-07-20",
+    "_wpb": "Richtlinie BEG EM Nr. 8.4.3 : « ab dem ersten Quartal 2027 … Bonus von 5 Prozentpunkten » ; bafa.de (lu 2026-11-26) : « Ab voraussichtlich Q1 2027 ». Pas de date, pas encore demandable : jamais compté dans le Zuschuss tant que wpb_in_kraft est faux.",
+    "wpb_in_kraft": false,
+    "wpb_kriterien": {
+      "_quelle": "Infoblatt zu den förderfähigen Maßnahmen und Leistungen – Sanieren, Version 11.1 (11/2026), Nr. 1.6",
+      "endenergie_ab": 300,
+      "klasse": "H",
+      "nachweis_max_jahre": 1,
+      "alternativ_we_ueber": 5,
+      "alternativ_baujahr_bis": 1957
+    },
+    "bewilligung_monate": 36
   },
   "tma": {
     "_quelle": "Anlage TMA zur BEG EM (BAnz AT 27.08.2026 B1), Wohngebäude, Umax in W/(m²·K)",
@@ -205,7 +215,7 @@
     "ende": "2029-12-31"
   },
   "preise": {
-    "_quelle": "ADAC (Stand 29.07.2026), Richtwerte ; Verbraucherzentrale (Stand 09.10.2025), Warnschwelle",
+    "_quelle": "ADAC (Artikel vom 29.07.2026), Richtwerte, relus le 2026-11-26 ; Verbraucherzentrale (Stand 09.10.2025) : « weniger als 70 Euro » (Billigangebote), « knapp unter 100 Euro » (einfache Verbrauchsausweise)",
     "verbrauch_efh": [
       50,
       120
@@ -411,6 +421,21 @@
       "label": {
         "de": "§ 98 GModG: Registriernummer",
         "en": "Section 98 GModG: registration number"
+      }
+    },
+    "bafaInfoblatt": {
+      "url": "https://www.bafa.de/SharedDocs/Downloads/DE/Energie/beg_infoblatt_foerderfaehige_kosten_neu.html",
+      "label": {
+        "de": "BAFA/KfW: Infoblatt zu den förderfähigen Maßnahmen und Leistungen – Sanieren, Version 11.1 (11/2026): förderfähige Kosten, Definition Worst Performing Building",
+        "en": "BAFA/KfW: information sheet on eligible measures and services – renovation, version 11.1 (11/2026): eligible costs, worst performing building definition"
+      },
+      "published": "2026-11-01"
+    },
+    "gmodg84": {
+      "url": "https://www.gesetze-im-internet.de/geg/__84.html",
+      "label": {
+        "de": "§ 84 GModG: Empfehlungen für die Verbesserung der Energieeffizienz (Begehung oder Bildaufnahmen)",
+        "en": "Section 84 GModG: recommendations for improving energy efficiency (site visit or photographs)"
       }
     }
   },

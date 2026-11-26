@@ -2,7 +2,7 @@ import { defineGuide, type Helpers } from '../lib/guide-types';
 
 const bsp = (H: Helpers) => {
   const k = H.P.exemple.valeurs.fenster;
-  const z = H.M.begZuschuss({ daemmung: 0, fenster: k, anlage: 0, we: H.P.exemple.valeurs.we, isfp: false, wpb: false, antrag: '2026-12-01' });
+  const z = H.M.begZuschuss({ daemmung: 0, fenster: k, anlage: 0, we: H.P.exemple.valeurs.we, isfp: false, wpb: false });
   const s = H.M.steuerbonus(k);
   return { k, z, s };
 };

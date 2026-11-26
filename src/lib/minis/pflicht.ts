@@ -1,5 +1,5 @@
 import { pflicht, type Anlass, P } from '../engine';
-import { T, num, type L } from './_kit';
+import { T, num, heute, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 const ANL: Anlass[] = ['verkauf', 'vermietung', 'verlaengerung', 'neubau', 'keiner'];
 export default (l: L): MiniSpec => ({
@@ -11,7 +11,7 @@ export default (l: L): MiniSpec => ({
       { value: '1', label: T(l, 'Verkaufen', 'Sell') }, { value: '2', label: T(l, 'Neu vermieten', 'Let anew') }, { value: '3', label: T(l, 'Mietvertrag verlängern', 'Extend a lease') }, { value: '4', label: T(l, 'Neu bauen', 'Build new') }, { value: '5', label: T(l, 'Nichts davon', 'None of these') }] },
     { id: 'flaeche', label: T(l, 'Nutzfläche des Gebäudes', 'Usable floor area'), def: P.exemple.valeurs.wohnflaeche, unit: 'm²', max: 100000 },
     { id: 'denkmal', label: T(l, 'Baudenkmal?', 'Listed building?'), def: 0, options: [{ value: '0', label: T(l, 'Nein', 'No') }, { value: '1', label: T(l, 'Ja', 'Yes') }], avance: true },
-    { id: 'neu', label: T(l, 'Zeitpunkt', 'When'), def: 1, options: [{ value: '0', label: T(l, 'bis 31.12.2026', 'by 31 Dec 2026') }, { value: '1', label: T(l, 'ab 1.1.2027', 'from 1 Jan 2027') }], avance: true },
+    { id: 'neu', label: T(l, 'Zeitpunkt', 'When'), def: heute() >= P.recht.in_kraft_art2 ? 1 : 0, options: [{ value: '0', label: T(l, 'bis 31.12.2026', 'by 31 Dec 2026') }, { value: '1', label: T(l, 'ab 1.1.2027', 'from 1 Jan 2027') }], avance: true },
   ],
   run: (v) => {
     if (!v.anlass) return { head: ['', ''], rows: [], vide: true };

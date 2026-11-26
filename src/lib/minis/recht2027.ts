@@ -17,7 +17,6 @@ export default (l: L): MiniSpec => ({
       [T(l, 'Form', 'Format'), T(l, 'digital, maschinenlesbar; Papier auf Wunsch', 'digital, machine-readable; paper on request')],
       [T(l, 'Ausweistyp', 'Type'), v.nutzung === 1 ? T(l, 'freie Wahl', 'free choice') : T(l, 'Bedarfsausweis', 'demand certificate')],
       [T(l, 'Verbrauchsdaten', 'Consumption data'), T(l, `${P.recht.verbrauch_jahre_2027} Jahre`, `${P.recht.verbrauch_jahre_2027} years`)],
-      [T(l, 'Aussteller', 'Issuer'), T(l, 'Begehung oder Fotos Pflicht', 'visit or photos required')],
       [T(l, 'Baudenkmal', 'Listed building'), T(l, 'nicht mehr ausgenommen', 'no longer exempt')],
     ] : [
       [T(l, 'Form', 'Format'), T(l, 'Papier oder PDF', 'paper or PDF')],

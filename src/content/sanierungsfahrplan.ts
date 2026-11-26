@@ -3,7 +3,7 @@ import { defineGuide, type Helpers } from '../lib/guide-types';
 const bsp = (H: Helpers) => {
   const V = H.P.exemple.valeurs;
   const kosten = V.daemmung + V.fenster;
-  const a = { daemmung: kosten, fenster: 0, anlage: 0, we: V.we, wpb: false, antrag: '2026-12-01' };
+  const a = { daemmung: kosten, fenster: 0, anlage: 0, we: V.we, wpb: false };
   const mit = H.M.begZuschuss({ ...a, isfp: true });
   const ohne = H.M.begZuschuss({ ...a, isfp: false });
   const b = H.M.ebw(V.honorar, V.we, false);
@@ -35,7 +35,7 @@ export default defineGuide({
       { q: 'Was steht in einem Sanierungsfahrplan?', a: 'Eine Bestandsaufnahme des Hauses, eine Reihenfolge der Maßnahmen von der Dämmung bis zur Heizung, Kosten- und Einsparschätzungen und die Effizienzklasse nach jedem Schritt. Dazu kommt ein Umsetzungsplan für die erste Maßnahme. Der Fahrplan wird mit einer vorgegebenen Software erstellt und Ihnen in einem Gespräch erläutert.' },
       { q: 'Wie lange gilt der iSFP-Bonus?', a: `Ein Fahrplan berechtigt ${H.P.beg.isfp_jahre} Jahre zum Bonus. Voraussetzung ist, dass die beantragte Maßnahme im Fahrplan vorgesehen ist. Sie können die Schritte also über viele Jahre verteilen und für jeden Antrag den Bonus nutzen, solange die Kosten im jeweiligen Jahr die Mindestsumme erreichen.` },
       { q: 'Lohnt sich der Fahrplan auch ohne Bonus?', a: 'Oft ja, als Planungsgrundlage. Wer in der falschen Reihenfolge saniert, etwa zuerst eine große Heizung und dann die Dämmung, zahlt doppelt. Der Fahrplan verhindert das. Finanziell rechnet er sich direkt aber nur, wenn Sie in einem Jahr mindestens die einfache Höchstgrenze investieren.' },
-      { q: 'Kann ich den WPB-Bonus ab 2027 ohne Fahrplan bekommen?', a: `Nein. Der Bonus für Worst Performing Buildings von ${H.pct(H.P.beg.wpb_bonus, 0)} auf Dämmung setzt einen Sanierungsfahrplan voraus. Wer 2027 an einem sehr schlechten Haus dämmen will, sollte den Fahrplan deshalb früh beauftragen; er darf vor dem Förderantrag erstellt werden und gilt dann auch für die folgenden Etappen.` },
+      { q: 'Gibt es den angekündigten WPB-Bonus ohne Fahrplan?', a: `In der Regel nein. Der für das erste Quartal 2027 angekündigte Bonus für Worst Performing Buildings von ${H.pct(H.P.beg.wpb_bonus, 0)} auf Dämmung setzt einen geförderten Sanierungsfahrplan voraus; ausgenommen sind nur Eigentümer, die den Fahrplan nicht beantragen dürfen. Wer an einem sehr schlechten Haus dämmen will, sollte den Fahrplan deshalb früh beauftragen; er darf vor dem Förderantrag erstellt werden und gilt dann auch für die folgenden Etappen.` },
     ],
     body: (H) => {
       const b = bsp(H);
@@ -70,7 +70,7 @@ ${H.table(['', 'Betrag'], [
       { q: 'What is in a renovation roadmap?', a: 'A survey of the house, a sequence of measures from insulation to heating, cost and savings estimates, and the efficiency class after each step. There is also an implementation plan for the first measure. The roadmap is produced with prescribed software and explained to you in a meeting.' },
       { q: 'How long does the iSFP bonus last?', a: `A roadmap qualifies for the bonus for ${H.P.beg.isfp_jahre} years. The measure applied for must be part of the roadmap. You can spread the steps over many years and use the bonus for each application, as long as costs in that year reach the minimum.` },
       { q: 'Is the roadmap worth it without the bonus?', a: 'Often yes, as a planning basis. Renovating in the wrong order, for example a large heating system first and insulation later, means paying twice. The roadmap prevents that. In direct financial terms it only pays if you invest at least the simple ceiling in a year.' },
-      { q: 'Can I get the 2027 WPB bonus without a roadmap?', a: `No. The ${H.pct(H.P.beg.wpb_bonus, 0)} worst performing building bonus on insulation requires a renovation roadmap. Anyone planning to insulate a very poor house in 2027 should commission the roadmap early; it may be drawn up before the grant application and then covers later stages too.` },
+      { q: 'Is the announced WPB bonus available without a roadmap?', a: `As a rule, no. The ${H.pct(H.P.beg.wpb_bonus, 0)} worst performing building bonus on insulation, announced for the first quarter of 2027, requires a funded renovation roadmap; the only exception is owners who are not allowed to apply for one. Anyone planning to insulate a very poor house should commission the roadmap early; it may be drawn up before the grant application and then covers later stages too.` },
     ],
     body: (H) => {
       const b = bsp(H);
