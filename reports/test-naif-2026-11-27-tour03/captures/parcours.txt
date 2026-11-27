@@ -1,0 +1,27 @@
+01 / → /de/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /de/energieausweis-pflicht/
+03 même page, replis ouverts (« 03-de-energieausweis-pflicht-replis-… »)
+04 /de/energieausweis-kosten/
+04 même page, replis ouverts (« 04-de-energieausweis-kosten-replis-… »)
+05 /de/bafa-foerderung/
+05 même page, replis ouverts (« 05-de-bafa-foerderung-replis-… »)
+06 /de/fassadendaemmung-kosten/
+06 même page, replis ouverts (« 06-de-fassadendaemmung-kosten-replis-… »)
+07 /de/energieausweis-2027/
+07 même page, replis ouverts (« 07-de-energieausweis-2027-replis-… »)
+08 /de/methode/
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /de/energieausweis-pflicht/ (gestes : cliquer=[data-mini=pflicht] fieldset:has(legend:has-text("Was haben Sie vor")) [data-choix="1"] · taper=#outil-pflicht-flaeche=120 · cliquer=[data-mini=pflicht] fieldset:has(legend:has-text("Bauantrag")) [data-choix="1"] · cliquer=[data-mini=pflicht] fieldset:has(legend:has-text("Wände, Dach")) [data-choix="0"] · cliquer=[data-mini=pflicht] fieldset:has(legend:has-text("Wohnungen")) [data-choix="1"])
+09 même page, replis ouverts (« 09-de-energieausweis-pflicht-Was-haben-Sie-replis-… »)
+10 /de/energieausweis-hausverkauf/ (gestes : cliquer=[data-mini=verkauf] fieldset:has(legend:has-text("Bauantrag")) [data-choix="1"])
+10 même page, replis ouverts (« 10-de-energieausweis-hausverkauf-Bauantrag-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+11 /de/energieausweis-kosten/ (gestes : cliquer=[data-mini=kosten] fieldset:has(legend:has-text("Ausweis")) [data-choix="1"] · taper=#outil-kosten-preis=59 · cliquer=[data-mini=kosten] fieldset:has(legend:has-text("Bauantrag")) [data-choix="0"])
+11 même page, replis ouverts (« 11-de-energieausweis-kosten-Ausweis-59-Baua-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+12 /de/ (gestes : choisir=#rechner-gueltigkeit-ausstellJahr=2016 · choisir=#rechner-gueltigkeit-ausstellMonat=9)
+12 même page, replis ouverts (« 12-de-2016-9-replis-… »)
+13 /de/fassadendaemmung-kosten/ (gestes : taper=#outil-fassade-daemmung=42000 · cliquer=[data-mini=fassade] fieldset:has(legend:has-text("Sanierungsfahrplan")) [data-choix="0"])
+13 même page, replis ouverts (« 13-de-fassadendaemmung-kosten-42000-Sanieru-replis-… »)
