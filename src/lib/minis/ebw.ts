@@ -16,7 +16,7 @@ export default (l: L): MiniSpec => ({
     return {
       head: [T(l, 'BAFA-Zuschuss', 'BAFA grant'), eur(b.zuschuss, l)],
       rows: [[T(l, 'Sie zahlen selbst', 'You pay yourself'), eur(b.eigen, l)], [T(l, 'Höchstbetrag für Ihr Haus', 'Cap for your building'), eur(b.max, l)]],
-      ensuite: { texte: T(l, 'Wählen Sie einen Berater aus der Energieeffizienz-Expertenliste. Er stellt den Antrag vor Beginn im BAFA-Portal; der Zuschuss wird mit seinem Honorar verrechnet.', 'Choose an adviser from the energy efficiency expert list. They file the application on the BAFA portal before starting; the grant is set against the fee.') },
+      ensuite: { texte: T(l, 'Wählen Sie einen Energieberater aus der amtlichen Expertenliste. Er beantragt den Zuschuss beim BAFA, bevor er anfängt; Sie zahlen das Honorar abzüglich Zuschuss.', 'Choose an energy adviser from the official expert list. They apply to BAFA for the grant before starting; you pay the fee minus the grant.') },
       sources: T(l, 'BAFA, Bundesförderung Energieberatung für Wohngebäude', 'BAFA, federal grant for energy advice on residential buildings'),
     };
   },

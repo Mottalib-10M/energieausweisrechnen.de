@@ -22,7 +22,7 @@ export default (l: L): MiniSpec => ({
       reponse: kfw ? T(l, 'Mehr bringt der KfW-Kredit 261 (Effizienzhaus)', 'KfW loan 261 (efficiency house) pays more') : T(l, 'Mehr bringen die BAFA-Zuschüsse für Einzelmaßnahmen', 'BAFA grants for single measures pay more'),
       head: [T(l, 'Vorteil', 'Advantage'), eur(Math.abs(k.zuschuss - b.zuschuss), l)],
       rows: [[T(l, 'KfW 261 Tilgungszuschuss', 'KfW 261 repayment grant'), eur(k.zuschuss, l)], [T(l, 'BAFA-Zuschuss (Hülle)', 'BAFA grant (envelope)'), eur(b.zuschuss, l)]],
-      ensuite: kfw ? { texte: T(l, 'Ein Energieeffizienz-Experte plant das Effizienzhaus; den Kredit beantragen Sie über eine Bank Ihrer Wahl, vor Beginn des Vorhabens.', 'An energy efficiency expert plans the efficiency house; you apply for the loan through a bank of your choice before the project starts.') }
+      ensuite: kfw ? { texte: T(l, 'Ein Energieberater aus der amtlichen Expertenliste plant die Sanierung. Den Kredit beantragen Sie bei einer Bank Ihrer Wahl, bevor das Vorhaben beginnt.', 'An energy adviser from the official expert list plans the renovation. You apply for the loan at a bank of your choice before the project starts.') }
         : { texte: ANTRAG(l) },
       note: T(l, `Beides für dieselben Kosten geht nicht. Das Effizienzhaus verlangt meist auch eine neue Heizung mit mindestens ${pct(P.kfw261.ee_anteil, l, 0)} erneuerbarer Wärme, die hier nicht gerechnet ist.`, `You cannot claim both for the same cost. An efficiency house usually also needs heating with at least ${pct(P.kfw261.ee_anteil, l, 0)} renewable heat, not counted here.`),
       sources: T(l, 'Richtlinie BEG EM, Nr. 8.6; KfW-Merkblatt 261, Stand 09/2026', 'BEG EM guideline, no. 8.6; KfW information sheet 261, 09/2026'),

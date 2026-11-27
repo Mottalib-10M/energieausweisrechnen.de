@@ -40,3 +40,23 @@ describe('outils dans dist/', () => {
     expect(pages.filter(([, h]) => h.includes('data-calc=')).length).toBeGreaterThanOrEqual(PAGES.length * 2);
   });
 });
+
+/** Reprise du tour 02 (27/11) : la bascule 1977 / 2027 répond pour la maison du lecteur (§ 80 Abs. 3 GModG ; ADAC 29.07.2026). */
+import { welcherAusweis } from '../src/lib/minis/_kit';
+import kosten from '../src/lib/minis/kosten';
+describe('welcherAusweis', () => {
+  const t = { vor1977: true };
+  it('sans année : la question, pas de règle', () => expect(welcherAusweis('de', { vor1977: 1, wschv: 0, we: 1, neu: 0 })).toMatch(/wann das Haus gebaut/));
+  it('avant 1977, non isolée, 1 logement, 2026 : Bedarfsausweis et 180 à 450 € de moins en 2027', () => {
+    const s = welcherAusweis('de', { vor1977: 1, wschv: 0, we: 1, neu: 0 }, t);
+    expect(s).toMatch(/nur ein Bedarfsausweis/); expect(s).toMatch(/180\s€ bis 450\s€ weniger/);
+  });
+  it('isolée au niveau 1977, ou 5 logements, ou après 1977 : choix', () => {
+    for (const v of [{ vor1977: 1, wschv: 1, we: 1, neu: 0 }, { vor1977: 1, wschv: 0, we: 5, neu: 0 }, { vor1977: 0, wschv: 0, we: 1, neu: 0 }]) expect(welcherAusweis('de', v, t)).toMatch(/Sie haben die Wahl/);
+  });
+  it('2027 : Verbrauchsausweis suffit (maison d’habitation)', () => expect(welcherAusweis('de', { vor1977: 1, wschv: 0, we: 1, neu: 1 }, t)).toMatch(/genügt ein Verbrauchsausweis/));
+  it('Kosten : Verbrauchsausweis pour une maison d’avant 1977 non isolée → alerte', () => {
+    const o = kosten('de').run({ art: 1, mfh: 0, vor1977: 1, wschv: 0, preis: 59 }, { art: true, preis: true, vor1977: true });
+    expect(o.reponse).toMatch(/^Vorsicht/); expect(o.alert ?? '').toMatch(/^Achtung/);
+  });
+});

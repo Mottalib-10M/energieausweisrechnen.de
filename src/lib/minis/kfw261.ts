@@ -23,7 +23,7 @@ export default (l: L): MiniSpec => ({
       details: [[T(l, 'Satz', 'Rate'), pct(r.satz, l, 0)]],
       alert: r.satz === 0 ? T(l, 'Für diese Stufe gibt es seit September 2026 keinen Tilgungszuschuss mehr, nur den Kredit.', 'Since September 2026 this level gets no repayment grant, only the loan.') : v.wpb && !r.wpbGilt ? T(l, 'Den Bonus für sehr schlechte Häuser (WPB) gibt es nur für EH 70, 55 und 40.', 'The bonus for very poor houses (WPB) applies only to EH 70, 55 and 40.') : undefined,
       note: T(l, `Kredit höchstens ${eur(P.kfw261.kredit_max, l)} je Wohnung. Zinsen tagesaktuell bei der KfW.`, `Loan capped at ${eur(P.kfw261.kredit_max, l)} per home. Interest set daily by KfW.`),
-      ensuite: { texte: T(l, 'Ein Energieeffizienz-Experte plant das Effizienzhaus; den Kredit beantragen Sie über eine Bank Ihrer Wahl, vor Beginn des Vorhabens.', 'An energy efficiency expert plans the efficiency house; you apply for the loan through a bank of your choice before the project starts.') },
+      ensuite: { texte: T(l, 'Ein Energieberater aus der amtlichen Expertenliste plant die Sanierung. Den Kredit beantragen Sie bei einer Bank Ihrer Wahl, bevor das Vorhaben beginnt.', 'An energy adviser from the official expert list plans the renovation. You apply for the loan at a bank of your choice before the project starts.') },
       sources: T(l, 'KfW-Merkblatt 261, Stand 09/2026, gültig ab 24.09.2026', 'KfW information sheet 261, 09/2026, valid from 24 Sep 2026'),
     };
   },

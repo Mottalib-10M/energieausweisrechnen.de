@@ -1,6 +1,6 @@
 import { begZuschuss, P } from '../engine';
 import { T, eur, type L } from './_kit';
-import { weFeld, isfpFeld, wpbFeld, WPB_HINWEIS, BEG_QUELLE, ANTRAG } from './_beg';
+import { weFeld, isfpFeld, wpbFeld, WPB_HINWEIS, BEG_QUELLE, ANTRAG, EXPERTE } from './_beg';
 import type { MiniSpec } from '../mini-types';
 const V = P.exemple.valeurs;
 export default (l: L): MiniSpec => ({
@@ -26,6 +26,7 @@ export default (l: L): MiniSpec => ({
       details: [
         [T(l, 'Grundförderung', 'Base grant'), eur(z.basis, l)],
         [T(l, 'Bonus für den Sanierungsfahrplan', 'Roadmap bonus'), z.isfpGilt ? eur(z.isfpTeil, l) : v.isfp !== 1 ? T(l, '0 € (kein Fahrplan)', '€0 (no roadmap)') : T(l, `0 € (erst ab ${eur(z.schwelle, l)} Kosten)`, `€0 (only from ${eur(z.schwelle, l)} of cost)`)],
+        EXPERTE(l),
       ],
       alert: z.ungenutzt ? T(l, `Ein Posten unter ${eur(P.beg.min_invest, l)} ist nicht förderfähig.`, `An item under ${eur(P.beg.min_invest, l)} is not eligible.`) : z.summe > z.cap ? T(l, `Über ${eur(z.cap, l)} im Jahr: den Rest im nächsten Kalenderjahr beantragen.`, `Above ${eur(z.cap, l)} a year: apply for the rest next calendar year.`) : undefined,
       note: (z.wpbMoeglich > 0 && !z.wpbGilt ? WPB_HINWEIS(l) + ' ' : '') + T(l, 'Heizung hat eigene Sätze und ist hier nicht gerechnet.', 'Heating has its own rates and is not included.'),

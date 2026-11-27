@@ -1,6 +1,6 @@
 import { begZuschuss, P } from '../engine';
 import { T, eur, num, pct, lien, type L } from './_kit';
-import { weFeld, wpbFeld, WPB_HINWEIS, BEG_QUELLE, ANTRAG } from './_beg';
+import { weFeld, wpbFeld, WPB_HINWEIS, BEG_QUELLE, ANTRAG, EXPERTE } from './_beg';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Fassade dämmen: Ihr Zuschuss heute, und was angekündigt ist', 'Façade insulation: your grant today, and what is announced'),
@@ -29,6 +29,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Grundförderung', 'Base grant'), `${pct(P.beg.satz_huelle, l, 0)} × ${eur(z.foerderfaehig, l)} = ${eur(z.basis, l)}`],
         [T(l, 'Bonus für den Sanierungsfahrplan', 'Roadmap bonus'), z.isfpGilt ? eur(z.isfpTeil, l) : v.isfp !== 1 ? T(l, '0 € (kein Fahrplan)', '€0 (no roadmap)') : T(l, `0 € (erst ab ${eur(z.schwelle, l)} Kosten)`, `€0 (only from ${eur(z.schwelle, l)} of cost)`)],
         [T(l, 'Bedingung', 'Condition'), T(l, `Wand nach der Dämmung mit U-Wert (Wärmeverlust) höchstens ${num(P.tma.aussenwand, l, 2)} W/(m²K)`, `wall U value (heat loss) after insulation at most ${num(P.tma.aussenwand, l, 2)} W/(m²K)`)],
+        EXPERTE(l),
       ],
       alert: z.wpbMoeglich > 0 ? WPB_HINWEIS(l) : v.wpb === 1 ? T(l, 'Der angekündigte Bonus für sehr schlechte Häuser setzt einen Sanierungsfahrplan voraus.', 'The announced bonus for very poor houses requires a renovation roadmap.') : undefined,
       note: v.wpb === 1 ? T(l, 'Wer auf den Bonus warten will: vorher keinen Vertrag unterschreiben, der auch ohne Förderzusage gilt.', 'If you want to wait for the bonus: do not sign a contract that holds even without grant approval.') : undefined,
