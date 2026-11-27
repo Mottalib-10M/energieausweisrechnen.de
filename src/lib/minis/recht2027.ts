@@ -1,5 +1,5 @@
 import { neuesRecht, iso, P } from '../engine';
-import { T, jahrOptions, moisOptions, type L } from './_kit';
+import { T, jahrOptions, moisOptions, lien, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 const V = P.exemple.valeurs;
 export default (l: L): MiniSpec => ({
@@ -27,6 +27,7 @@ export default (l: L): MiniSpec => ({
     return {
       head: [T(l, 'Es gilt', 'Applicable law'), neu ? T(l, 'neues Recht ab 1.1.2027', 'new rules from 1 Jan 2027') : T(l, 'Recht bis 31.12.2026', 'rules up to 31 Dec 2026')],
       rows: [...rows, [T(l, 'Gültigkeit', 'Validity'), T(l, `${P.recht.gueltigkeit_jahre} Jahre, auch für alte Ausweise`, `${P.recht.gueltigkeit_jahre} years, old ones stay valid`)]],
+      ensuite: { texte: T(l, 'Prüfen Sie, welcher Ausweistyp für Ihr Haus zu diesem Datum zulässig ist.', 'Check which certificate type your house may use on that date.'), lien: lien(l, 'Welcher Ausweis für Ihr Haus', 'Which certificate for your house', 'verbrauchsausweis-oder-bedarfsausweis') },
       sources: T(l, 'BGBl. 2026 I Nr. 226, Art. 2 Nr. 31–34 und Art. 9 Abs. 2', 'Federal Law Gazette 2026 I no. 226, Art. 2 nos 31–34 and Art. 9(2)'),
     };
   },

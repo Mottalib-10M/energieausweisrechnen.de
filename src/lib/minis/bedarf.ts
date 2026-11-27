@@ -6,6 +6,7 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Bedarf im Ausweis gegen Ihren Verbrauch', 'Demand on the certificate vs your use'),
   cta: T(l, 'Effizienzklasse im Detail', 'Efficiency class in detail'),
   exemple: P.exemple.description[l],
+  sansEnsuite: 'Vergleich zur Information: keine Frist, kein Antrag, keine Pflicht hängt daran.',
   inputs: [
     { id: 'kennwert', label: T(l, 'Endenergiebedarf laut Ausweis', 'Final energy demand on the certificate'), def: V.kennwert, unit: 'kWh/m²', max: 2000 },
     { id: 'verbrauch', label: T(l, 'Ihr Verbrauch für Heizung und Warmwasser', 'Your use for heating and hot water'), def: V.verbrauch, unit: T(l, 'kWh/Jahr', 'kWh/year'), max: 10000000 },

@@ -1,5 +1,6 @@
 import { begZuschuss, steuerbonus, P } from '../engine';
 import { T, eur, type L } from './_kit';
+import { ANTRAG } from './_beg';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'BAFA-Zuschuss oder Steuerbonus für Ihre Fenster?', 'BAFA grant or tax credit for your windows?'),
@@ -16,12 +17,14 @@ export default (l: L): MiniSpec => ({
     const besser = s && s.summe > z.zuschuss ? 'steuer' : 'bafa';
     return {
       verdict: true,
-      head: [T(l, 'Mehr bringt', 'Better option'), besser === 'steuer' ? T(l, 'Steuerbonus § 35c', 'Tax credit (s. 35c)') : T(l, 'BAFA-Zuschuss', 'BAFA grant')],
+      reponse: besser === 'steuer' ? T(l, 'Mehr bringt der Steuerbonus', 'The tax credit pays more') : T(l, 'Mehr bringt der BAFA-Zuschuss', 'The BAFA grant pays more'),
+      head: [T(l, 'Vorteil', 'Advantage'), eur(Math.abs((s?.summe ?? 0) - z.zuschuss), l)],
       rows: [
         [T(l, 'BAFA-Zuschuss', 'BAFA grant'), eur(z.zuschuss, l)],
         [T(l, 'Steuerbonus über drei Jahre', 'Tax credit over three years'), s ? eur(s.summe, l) : T(l, 'nur bei Selbstnutzung', 'owner-occupiers only')],
         ...(s ? [[T(l, 'davon Jahr 1 / 2 / 3', 'year 1 / 2 / 3'), s.jahre.map((x) => eur(x, l)).join(' / ')] as [string, string]] : []),
       ],
+      ensuite: besser === 'steuer' ? { texte: T(l, 'Keinen BAFA-Antrag stellen. Lassen Sie die Fenster von einem Fachbetrieb einbauen und verlangen Sie dessen Bescheinigung für die Steuererklärung.', 'Do not apply to BAFA. Have a specialist firm fit the windows and ask for its certificate for your tax return.') } : { texte: ANTRAG(l) },
       note: T(l, `Entweder oder: wer den Zuschuss nimmt, verliert den Steuerbonus für diese Fenster. Steuerbonus nur bei mehr als ${P.st35c.alter_jahre} Jahre altem Haus und Abschluss bis Ende 2029; er setzt Einkommensteuer in dieser Höhe voraus.`, `One or the other: taking the grant rules out the credit for these windows. The credit needs a home over ${P.st35c.alter_jahre} years old, work finished by end-2029, and enough income tax to offset.`),
       sources: T(l, '§ 35c, § 52 Abs. 35a EStG; Richtlinie BEG EM, Nr. 8.4.1', 'ss. 35c, 52(35a) EStG; BEG EM guideline, no. 8.4.1'),
     };

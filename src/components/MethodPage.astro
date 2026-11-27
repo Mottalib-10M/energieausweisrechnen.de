@@ -40,7 +40,7 @@ const bsp = M.begZuschuss({ daemmung: 50000, fenster: 0, anlage: 0, we: 1, isfp:
     <h2>6. Was wir nicht amtlich belegen können</h2>
     <p>Preise für Energieausweise sind nicht geregelt; wir nennen die Spannen des ADAC und die Warnschwelle der Verbraucherzentrale und kennzeichnen sie als Richtwerte. Ein genaues Startdatum des WPB-Bonus ist nicht veröffentlicht. Was ein Worst Performing Building ist, steht im Infoblatt zu den förderfähigen Maßnahmen und Leistungen (Version 11.1, 11/2026), Nummer 1.6. Heizungsförderung und Photovoltaik behandeln wir nicht.</p>
     <h2>7. Tests</h2>
-    <p>Jede Regel ist ein Test in <code>src/lib/engine/engine.test.ts</code>, unter anderem an den Beispielen des BAFA zum iSFP-Bonus. Ein fehlgeschlagener Test blockiert die Veröffentlichung.</p>
+    <p>Jede Regel wird automatisch nachgerechnet, unter anderem an den Beispielen des BAFA zum Bonus für den Sanierungsfahrplan. Stimmt eine Nachrechnung nicht, wird nichts veröffentlicht.</p>
     <h2>Was die Website nicht ist</h2>
     <ul>
       <li>Kein Energieberater und kein Aussteller von Energieausweisen; keine Rechtsberatung.</li>
@@ -68,7 +68,7 @@ const bsp = M.begZuschuss({ daemmung: 50000, fenster: 0, anlage: 0, we: 1, isfp:
     <h2>6. What we cannot source officially</h2>
     <p>Certificate prices are not regulated; we give ADAC’s ranges and the consumer advice centre’s warning threshold and label them as guide values. No exact start date for the WPB bonus has been published. What counts as a worst performing building is set out in the information sheet on eligible measures and services (version 11.1, 11/2026), number 1.6. We do not cover heating grants or solar panels.</p>
     <h2>7. Tests</h2>
-    <p>Every rule is a test in <code>src/lib/engine/engine.test.ts</code>, including BAFA’s own examples for the iSFP bonus. A failing test blocks publication.</p>
+    <p>Every rule is checked automatically, including BAFA’s own examples for the renovation roadmap bonus. If a check fails, nothing is published.</p>
     <h2>What this site is not</h2>
     <ul>
       <li>Not an energy adviser or certificate issuer; not legal advice.</li>

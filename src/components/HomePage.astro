@@ -5,6 +5,7 @@
  */
 import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
+import { exempleEnLigne } from '../lib/exemple-page';
 import Clamp from './Clamp.astro';
 import { HOME } from '../content/accueil';
 import { route, type Locale } from '../i18n/routes';
@@ -18,7 +19,9 @@ const { lang } = Astro.props;
 const x = HOME[lang];
 const H = helpers(lang);
 const path = route('home', lang);
-const resume = x.resume(H).replace(/<[^>]+>/g, '');
+const resumeBrut = x.resume(H);
+// Exemple chiffré du résumé (<!--ex-->…<!--/ex-->) étiqueté et caché à la 1re saisie (correctif D4, exempleEnLigne) ; sinon texte brut.
+const resume = resumeBrut.includes('<!--ex-->') ? exempleEnLigne(resumeBrut, 'gueltigkeit', lang) : resumeBrut.replace(/<[^>]+>/g, '');
 const body = x.body(H);
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') })); // FAQ rendue en texte brut
 const sources = HOME.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.sources[k].url }));

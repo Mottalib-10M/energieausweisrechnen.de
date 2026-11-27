@@ -1,5 +1,5 @@
 import { abrechnungOk, P } from '../engine';
-import { T, type L } from './_kit';
+import { T, lien, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Reichen Ihre Heizkostenabrechnungen?', 'Are your heating bills enough?'),
@@ -14,13 +14,14 @@ export default (l: L): MiniSpec => ({
     const r = abrechnungOk({ monate: v.monate, alterMonate: v.alter, neu: v.neu === 1 });
     return {
       verdict: true,
-      head: [T(l, 'Abrechnungen ausreichend', 'Bills sufficient'), r.ok ? T(l, 'Ja', 'Yes') : T(l, 'Nein', 'No')],
+      reponse: r.ok ? T(l, 'Ja, die Abrechnungen reichen', 'Yes, the bills are enough') : r.zuAlt ? T(l, 'Nein, die letzte Abrechnung ist zu alt', 'No, the latest bill is too old') : T(l, `Nein, es fehlen ${r.fehlt} Monate`, `No, ${r.fehlt} months are missing`),
+      head: [T(l, 'Nötiger Zeitraum', 'Period needed'), T(l, `${r.noetig} Monate`, `${r.noetig} months`)],
       rows: [
-        [T(l, 'Nötiger Zeitraum', 'Period needed'), T(l, `${r.noetig} Monate`, `${r.noetig} months`)],
-        [T(l, 'Es fehlen', 'Missing'), T(l, `${r.fehlt} Monate`, `${r.fehlt} months`)],
         [T(l, 'Letzte Abrechnung höchstens', 'Latest bill at most'), T(l, `${P.recht.abrechnung_max_monate} Monate alt`, `${P.recht.abrechnung_max_monate} months old`)],
       ],
-      alert: r.zuAlt ? T(l, 'Die jüngste Abrechnung ist zu alt: warten Sie die nächste ab oder lassen Sie einen Bedarfsausweis rechnen.', 'The latest bill is too old: wait for the next one or have a demand certificate calculated.') : !v.neu && r.fehlt > 0 && r.fehlt <= 12 ? T(l, 'Ab 1.1.2027 genügen zwei Jahre: mit diesen Abrechnungen ginge es dann.', 'From 1 Jan 2027 two years are enough: these bills would then do.') : undefined,
+      ensuite: r.ok ? { texte: T(l, 'Geben Sie dem Aussteller die Abrechnungen und Fotos des Hauses (oder lassen Sie ihn vorbeikommen).', 'Give the issuer the bills and photos of the house (or let them visit).'), lien: lien(l, 'Angebot prüfen', 'Check a quote', 'energieausweis-kosten') }
+        : { texte: T(l, 'Warten Sie die nächste Abrechnung ab oder lassen Sie einen Bedarfsausweis rechnen.', 'Wait for the next bill or have a demand certificate calculated.'), lien: lien(l, 'Welcher Ausweis für Ihr Haus', 'Which certificate for your house', 'verbrauchsausweis-oder-bedarfsausweis') },
+      alert: !r.zuAlt && !v.neu && r.fehlt > 0 && r.fehlt <= 12 ? T(l, 'Ab 1.1.2027 genügen zwei Jahre: mit diesen Abrechnungen ginge es dann.', 'From 1 Jan 2027 two years are enough: these bills would then do.') : undefined,
       sources: T(l, '§ 82 Abs. 4 GModG (36 Monate); § 82 Abs. 1 und 4 in der Fassung ab 1.1.2027 (zwei Jahre)', 's. 82(4) GModG (36 months); s. 82(1),(4) as from 1 Jan 2027 (two years)'),
     };
   },

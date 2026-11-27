@@ -7,6 +7,7 @@
  */
 import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
+import { exempleEnLigne } from '../lib/exemple-page';
 import Clamp from './Clamp.astro';
 import { route, ROUTES, type Locale } from '../i18n/routes';
 import { label } from '../i18n/nav';
@@ -24,7 +25,9 @@ const ui = t(lang);
 const path = route(page.id, lang);
 const H = helpers(lang);
 // Ordre d'affichage : outil ou résumé, corps, FAQ.
-const resume = x.resume(H).replace(/<[^>]+>/g, ''); // Clamp rend du texte brut
+const resumeBrut = x.resume(H);
+// Exemple chiffré du résumé (<!--ex-->…<!--/ex-->) étiqueté et caché à la 1re saisie (correctif D4, exempleEnLigne) ; sinon texte brut.
+const resume = resumeBrut.includes('<!--ex-->') ? exempleEnLigne(resumeBrut, page.mini ?? '', lang) : resumeBrut.replace(/<[^>]+>/g, '');
 const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_]+)-->/);
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') })); // FAQ rendue en texte brut
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }])];

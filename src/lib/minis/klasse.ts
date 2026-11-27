@@ -6,6 +6,7 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Welche Effizienzklasse hat Ihr Haus?', 'What is your home’s efficiency class?'),
   cta: T(l, 'Bedarf gegen Verbrauch', 'Demand vs actual use'),
   exemple: P.exemple.description[l],
+  sansEnsuite: 'Schätzung zur Information: keine Frist und kein Antrag hängen an ihr; im Ausweis zählt die Berechnung des Ausstellers.',
   inputs: [
     { id: 'verbrauch', label: T(l, 'Heizenergie pro Jahr (Gas, Öl, Strom …)', 'Heating energy a year (gas, oil, power …)'), def: V.verbrauch, unit: 'kWh', max: 10000000 },
     { id: 'wohnflaeche', label: T(l, 'Wohnfläche', 'Living area'), def: V.wohnflaeche, unit: 'm²', max: 100000 },
