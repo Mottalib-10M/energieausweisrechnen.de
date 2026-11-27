@@ -63,7 +63,13 @@ GModG (gesetze-im-internet.de, §§ 35, 79-88, 98, 108) ; BGBl. 2026 I Nr. 226 (
 - Plan de test : `reports/PLAN-TEST.md`.
 
 ## Ce qui reste
-Achat du domaine (lot de 15), déploiement, DNS, Search Console/Bing, check:navigateur et testeurs naïfs (plan : `reports/PLAN-TEST.md`), points « reste à relire » ci-dessus.
+Achat du domaine (lot de 15), déploiement, DNS, Search Console/Bing, points « reste à relire » ci-dessus, et les « à corriger » de `reports/test-naif-2026-11-26-tour01/synthese.md` si l'éditeur ouvre une suite.
+
+## Phase de test (2026-11-26 → 27) : VALIDÉ au tour 01
+- Correctif C porté (1daa631), contraste du pied corrigé (2d46d34), statique vert sur ce code.
+- Passage unique sous verrou (`reports/logs/passage-tour01.log`, 27/11 00:52, après le correctif a9fa674 de `captures.mjs`) : check-layout, url-propre, premier-écran, nombres, contraste, saisie à 0 ; 124 captures, 0 erreur JS. Repris après coupure le 27/11 : captures non refaites (sortie 0, aucun changement de `src/` depuis), relues (écrans « -1 » des cas : haut de page, valeurs tapées, résultats attendus : Ja, Auffällig billig, September 2026, 4.500 €).
+- 3 testeurs neufs (opus), version 2d46d34 : Sabine 6/7/7, Jonas 7/8/7, Werner 8/7/7 ; moyennes Clarté 7,0, Facilité 7,3, Utilité 7,0. `check-test-naif.py` : 0 défaut.
+- Reproches principaux (non corrigés, un seul tour) : bascule Bedarfs-/Verbrauchsausweis au 1.1.2027 absente des parcours vente et prix ; 4.500 € sans le plafond de 30.000 € dans le résultat ; « Auffällig billig » contredit la fourchette 50–120 €. Détail : `reports/test-naif-2026-11-26-tour01/synthese.md`.
 
 ## Défauts de factory rencontrés
 1. `_trame/new-site.py` l. 174 : l'inscription au registre d'icônes ne se fait que `if cfg.get('flag')` ; le cfg de modèle (copié de steuernselbststaendige.de) n'avait pas `flag` → registre sauté en silence. Corrigé dans mon cfg, ligne `energieausweisrechnen.de de AW` présente.
@@ -73,3 +79,5 @@ Achat du domaine (lot de 15), déploiement, DNS, Search Console/Bing, check:navi
 5. (relecture) `MiniSim.tsx` / `MiniSimAutonome.tsx` du modèle portent `data-mini` mais pas `data-calc`, alors que le brief de construction parle de « chaque `[data-calc]` » : deux noms pour le même outil ; ajouté ici dans le site, à reporter dans `_trame/_template`.
 6. (relecture) Outil « verdict » : un choix par bouton (`choisir`) ne compte pas comme saisie, donc après le clic l'outil affiche encore « Geben Sie Ihre eigenen Angaben ein » tant qu'un autre champ n'est pas modifié ; le plan de test tape donc toujours une valeur après le clic. À revoir dans la trame si les testeurs butent dessus.
 7. (relecture) WebFetch ne lit pas le texte des PDF officiels (BGBl., Bundesanzeiger, BAFA, KfW) : il a fallu extraire le texte du fichier enregistré avec pypdf ; `pdftotext` n'est pas installé.
+8. (test) `MethodPage.astro` montre au public le nom de fichier « src/lib/engine/engine.test.ts » (relevé par les 3 testeurs) ; absent de `_trame/_template`, venu du site copié (steuernselbststaendige.de) : la copie d'un site propage ses défauts sans contrôle.
+9. (test) Le texte d'exemple sous chaque outil garde les chiffres de l'exemple à côté du résultat tapé (140 m², 38.000 € → 6.100 €) : deux testeurs y voient une contradiction. Défaut de gabarit (texte statique sous un outil dynamique), pas propre au site.

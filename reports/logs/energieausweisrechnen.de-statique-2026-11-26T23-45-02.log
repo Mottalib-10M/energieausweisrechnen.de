@@ -1,0 +1,132 @@
+
+> energieausweisrechnen.de@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> energieausweisrechnen.de@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+23:45:04 [types] Generated 21ms
+23:45:04 [build] output: "static"
+23:45:04 [build] mode: "static"
+23:45:04 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/energieausweisrechnen.de/dist/
+23:45:04 [build] Collecting build info...
+23:45:04 [build] ✓ Completed in 38ms.
+23:45:05 [build] Building static entrypoints...
+23:45:06 [vite] ✓ built in 1.45s
+23:45:07 [vite] ✓ built in 638ms
+23:45:07 [build] Rearranging server assets...
+
+ generating static routes 
+23:45:07   ├─ /404.html (+14ms) 
+23:45:07   ├─ /de/cookies/index.html (+6ms) 
+23:45:07   ├─ /de/datenschutz/index.html (+5ms) 
+23:45:07   ├─ /de/impressum/index.html (+4ms) 
+23:45:07   ├─ /de/kontakt/index.html (+5ms) 
+23:45:07   ├─ /de/methode/index.html (+9ms) 
+23:45:07   ├─ /de/redaktionsgrundsaetze/index.html (+3ms) 
+23:45:07   ├─ /de/ueber-uns/index.html (+5ms) 
+23:45:07   ├─ /de/widget/index.html (+5ms) 
+23:45:07   ├─ /de/bafa-foerderung/index.html (+28ms) 
+23:45:07   ├─ /de/energieausweis-pflicht/index.html (+7ms) 
+23:45:07   ├─ /de/fenster-foerderung/index.html (+5ms) 
+23:45:07   ├─ /de/sanierungsfahrplan/index.html (+5ms) 
+23:45:07   ├─ /de/verbrauchsausweis-oder-bedarfsausweis/index.html (+6ms) 
+23:45:07   ├─ /de/bafa-einzelmassnahmen/index.html (+4ms) 
+23:45:07   ├─ /de/energieausweis-hausverkauf/index.html (+4ms) 
+23:45:07   ├─ /de/energieeffizienzklasse-haus/index.html (+5ms) 
+23:45:07   ├─ /de/fenster-austauschen-kosten/index.html (+6ms) 
+23:45:07   ├─ /de/isfp-foerderung/index.html (+4ms) 
+23:45:07   ├─ /de/dach-sanieren-kosten/index.html (+4ms) 
+23:45:07   ├─ /de/energieausweis-2027/index.html (+4ms) 
+23:45:07   ├─ /de/energieausweis-kosten/index.html (+3ms) 
+23:45:07   ├─ /de/energieberater-kosten/index.html (+4ms) 
+23:45:07   ├─ /de/kfw-261/index.html (+4ms) 
+23:45:07   ├─ /de/energieausweis-online-erstellen/index.html (+3ms) 
+23:45:07   ├─ /de/fassadendaemmung-kosten/index.html (+3ms) 
+23:45:07   ├─ /de/kfw-foerderung-sanierung/index.html (+3ms) 
+23:45:07   ├─ /de/verbrauchsausweis-erstellen/index.html (+3ms) 
+23:45:07   ├─ /de/bedarfsausweis/index.html (+3ms) 
+23:45:07   ├─ /de/index.html (+6ms) 
+23:45:07   ├─ /embed/energieausweis-rechner/index.html (+3ms) 
+23:45:07   ├─ /embed/energy-certificate-calculator/index.html (+3ms) 
+23:45:07   ├─ /en/about/index.html (+2ms) 
+23:45:07   ├─ /en/contact/index.html (+3ms) 
+23:45:07   ├─ /en/cookies/index.html (+2ms) 
+23:45:07   ├─ /en/editorial-policy/index.html (+2ms) 
+23:45:07   ├─ /en/legal-notice/index.html (+2ms) 
+23:45:07   ├─ /en/method/index.html (+3ms) 
+23:45:07   ├─ /en/privacy/index.html (+2ms) 
+23:45:07   ├─ /en/widget/index.html (+2ms) 
+23:45:07   ├─ /en/bafa-grant/index.html (+3ms) 
+23:45:07   ├─ /en/energy-certificate-duty/index.html (+3ms) 
+23:45:07   ├─ /en/window-grant/index.html (+3ms) 
+23:45:07   ├─ /en/renovation-roadmap/index.html (+3ms) 
+23:45:07   ├─ /en/consumption-or-demand-certificate/index.html (+3ms) 
+23:45:07   ├─ /en/bafa-individual-measures/index.html (+3ms) 
+23:45:07   ├─ /en/energy-certificate-house-sale/index.html (+3ms) 
+23:45:07   ├─ /en/energy-efficiency-class/index.html (+3ms) 
+23:45:07   ├─ /en/window-replacement-cost/index.html (+3ms) 
+23:45:07   ├─ /en/isfp-funding/index.html (+2ms) 
+23:45:07   ├─ /en/roof-insulation-duty/index.html (+3ms) 
+23:45:07   ├─ /en/energy-certificate-2027/index.html (+3ms) 
+23:45:07   ├─ /en/energy-certificate-cost/index.html (+2ms) 
+23:45:07   ├─ /en/energy-adviser-costs/index.html (+2ms) 
+23:45:07   ├─ /en/kfw-261/index.html (+3ms) 
+23:45:07   ├─ /en/online-energy-certificate/index.html (+3ms) 
+23:45:07   ├─ /en/facade-insulation-cost/index.html (+4ms) 
+23:45:07   ├─ /en/kfw-or-bafa-renovation/index.html (+2ms) 
+23:45:07   ├─ /en/consumption-certificate/index.html (+2ms) 
+23:45:07   ├─ /en/demand-certificate/index.html (+2ms) 
+23:45:07   ├─ /en/index.html (+4ms) 
+23:45:07   ├─ /index.html (+5ms) 
+23:45:07 ✓ Completed in 313ms.
+
+23:45:07 [build] ✓ Completed in 2.46s.
+23:45:07 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+23:45:07 [build] 62 page(s) built in 2.53s
+23:45:07 [build] Complete!
+typo-nbsp: 9 espace(s) rendue(s) insécable(s) dans 4 page(s)
+check-snippets : 46 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/energieausweisrechnen.de
+
+
+ Test Files  9 passed (9)
+      Tests  203 passed (203)
+   Start at  23:45:12
+   Duration  977ms (transform 2.41s, setup 0ms, import 3.56s, tests 666ms, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 46 pages indexables, 0 à corriger
+
+. : 46 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 61 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 65 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 30 source(s) (30 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+. : 42 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 46 pages, 46 avec hreflang, 0 à corriger
+. : 23 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (63 pages, Clarity sur 0, GA4 sur 0, langues de, en)
+check-droits : 61 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : verduurzaamkosten.nl (build local) (48 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 3 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 327 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/42 page(s) où le terme-clé du titre manque {}

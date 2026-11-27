@@ -1,0 +1,29 @@
+01 / → /de/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /de/energieausweis-pflicht/
+03 même page, replis ouverts (« 03-de-energieausweis-pflicht-replis-… »)
+04 /de/energieausweis-kosten/
+04 même page, replis ouverts (« 04-de-energieausweis-kosten-replis-… »)
+05 /de/bafa-foerderung/
+05 même page, replis ouverts (« 05-de-bafa-foerderung-replis-… »)
+06 /de/fassadendaemmung-kosten/
+06 même page, replis ouverts (« 06-de-fassadendaemmung-kosten-replis-… »)
+07 /de/energieausweis-2027/
+07 même page, replis ouverts (« 07-de-energieausweis-2027-replis-… »)
+08 /de/verbrauchsausweis-oder-bedarfsausweis/ (gestes : cliquer=[data-choix=1])
+08 même page, replis ouverts (« 08-de-verbrauchsausweis-oder-bedarfsausweis-replis-… »)
+09 /de/methode/
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+10 /de/energieausweis-pflicht/ (gestes : cliquer=[data-choix=1] · taper=#outil-pflicht-flaeche=120)
+10 même page, replis ouverts (« 10-de-energieausweis-pflicht-1-120-replis-… »)
+11 /de/energieausweis-hausverkauf/
+11 même page, replis ouverts (« 11-de-energieausweis-hausverkauf-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+12 /de/energieausweis-kosten/ (gestes : cliquer=[data-choix=1] · taper=#outil-kosten-preis=59)
+12 même page, replis ouverts (« 12-de-energieausweis-kosten-1-59-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+13 /de/ (gestes : choisir=#rechner-gueltigkeit-ausstellJahr=2016 · choisir=#rechner-gueltigkeit-ausstellMonat=9)
+13 même page, replis ouverts (« 13-de-2016-9-replis-… »)
+14 /de/fassadendaemmung-kosten/ (gestes : taper=#outil-fassade-daemmung=42000 · choisir=#outil-fassade-isfp=0)
+14 même page, replis ouverts (« 14-de-fassadendaemmung-kosten-42000-0-replis-… »)

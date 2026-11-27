@@ -1,0 +1,145 @@
+
+> energieausweisrechnen.de@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> energieausweisrechnen.de@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+22:40:39 [types] Generated 72ms
+22:40:39 [build] output: "static"
+22:40:39 [build] mode: "static"
+22:40:39 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/energieausweisrechnen.de/dist/
+22:40:39 [build] Collecting build info...
+22:40:39 [build] ✓ Completed in 155ms.
+22:40:39 [build] Building static entrypoints...
+22:40:45 [vite] ✓ built in 6.03s
+22:40:48 [vite] ✓ built in 3.08s
+22:40:48 [build] Rearranging server assets...
+
+ generating static routes 
+22:40:49   ├─ /404.html (+46ms) 
+22:40:49   ├─ /de/cookies/index.html (+26ms) 
+22:40:49   ├─ /de/datenschutz/index.html (+22ms) 
+22:40:49   ├─ /de/impressum/index.html (+9ms) 
+22:40:49   ├─ /de/kontakt/index.html (+6ms) 
+22:40:49   ├─ /de/methode/index.html (+15ms) 
+22:40:49   ├─ /de/redaktionsgrundsaetze/index.html (+5ms) 
+22:40:49   ├─ /de/ueber-uns/index.html (+14ms) 
+22:40:49   ├─ /de/widget/index.html (+10ms) 
+22:40:49   ├─ /de/bafa-foerderung/index.html (+141ms) 
+22:40:49   ├─ /de/energieausweis-pflicht/index.html (+36ms) 
+22:40:49   ├─ /de/fenster-foerderung/index.html (+12ms) 
+22:40:49   ├─ /de/sanierungsfahrplan/index.html (+8ms) 
+22:40:49   ├─ /de/verbrauchsausweis-oder-bedarfsausweis/index.html (+9ms) 
+22:40:49   ├─ /de/bafa-einzelmassnahmen/index.html (+50ms) 
+22:40:49   ├─ /de/energieausweis-hausverkauf/index.html (+17ms) 
+22:40:49   ├─ /de/energieeffizienzklasse-haus/index.html (+30ms) 
+22:40:49   ├─ /de/fenster-austauschen-kosten/index.html (+14ms) 
+22:40:49   ├─ /de/isfp-foerderung/index.html (+9ms) 
+22:40:49   ├─ /de/dach-sanieren-kosten/index.html (+9ms) 
+22:40:49   ├─ /de/energieausweis-2027/index.html (+7ms) 
+22:40:49   ├─ /de/energieausweis-kosten/index.html (+69ms) 
+22:40:49   ├─ /de/energieberater-kosten/index.html (+23ms) 
+22:40:49   ├─ /de/kfw-261/index.html (+108ms) 
+22:40:49   ├─ /de/energieausweis-online-erstellen/index.html (+8ms) 
+22:40:49   ├─ /de/fassadendaemmung-kosten/index.html (+8ms) 
+22:40:49   ├─ /de/kfw-foerderung-sanierung/index.html (+6ms) 
+22:40:49   ├─ /de/verbrauchsausweis-erstellen/index.html (+6ms) 
+22:40:49   ├─ /de/bedarfsausweis/index.html (+5ms) 
+22:40:49   ├─ /de/index.html (+8ms) 
+22:40:49   ├─ /embed/energieausweis-rechner/index.html (+4ms) 
+22:40:49   ├─ /embed/energy-certificate-calculator/index.html (+3ms) 
+22:40:49   ├─ /en/about/index.html (+4ms) 
+22:40:49   ├─ /en/contact/index.html (+4ms) 
+22:40:49   ├─ /en/cookies/index.html (+4ms) 
+22:40:49   ├─ /en/editorial-policy/index.html (+3ms) 
+22:40:49   ├─ /en/legal-notice/index.html (+4ms) 
+22:40:49   ├─ /en/method/index.html (+5ms) 
+22:40:49   ├─ /en/privacy/index.html (+7ms) 
+22:40:49   ├─ /en/widget/index.html (+6ms) 
+22:40:49   ├─ /en/bafa-grant/index.html (+10ms) 
+22:40:49   ├─ /en/energy-certificate-duty/index.html (+6ms) 
+22:40:49   ├─ /en/window-grant/index.html (+67ms) 
+22:40:49   ├─ /en/renovation-roadmap/index.html (+10ms) 
+22:40:49   ├─ /en/consumption-or-demand-certificate/index.html (+9ms) 
+22:40:49   ├─ /en/bafa-individual-measures/index.html (+7ms) 
+22:40:49   ├─ /en/energy-certificate-house-sale/index.html (+6ms) 
+22:40:49   ├─ /en/energy-efficiency-class/index.html (+6ms) 
+22:40:49   ├─ /en/window-replacement-cost/index.html (+4ms) 
+22:40:49   ├─ /en/isfp-funding/index.html (+4ms) 
+22:40:49   ├─ /en/roof-insulation-duty/index.html (+5ms) 
+22:40:49   ├─ /en/energy-certificate-2027/index.html (+3ms) 
+22:40:49   ├─ /en/energy-certificate-cost/index.html (+50ms) 
+22:40:50   ├─ /en/energy-adviser-costs/index.html (+62ms) 
+22:40:50   ├─ /en/kfw-261/index.html (+20ms) 
+22:40:50   ├─ /en/online-energy-certificate/index.html (+14ms) 
+22:40:50   ├─ /en/facade-insulation-cost/index.html (+11ms) 
+22:40:50   ├─ /en/kfw-or-bafa-renovation/index.html (+8ms) 
+22:40:50   ├─ /en/consumption-certificate/index.html (+4ms) 
+22:40:50   ├─ /en/demand-certificate/index.html (+6ms) 
+22:40:50   ├─ /en/index.html (+9ms) 
+22:40:50   ├─ /index.html (+14ms) 
+22:40:50 ✓ Completed in 1.21s.
+
+22:40:50 [build] ✓ Completed in 10.57s.
+22:40:50 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+22:40:50 [build] 62 page(s) built in 10.93s
+22:40:50 [build] Complete!
+typo-nbsp: 9 espace(s) rendue(s) insécable(s) dans 4 page(s)
+check-snippets : 46 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/energieausweisrechnen.de
+
+
+ Test Files  9 passed (9)
+      Tests  203 passed (203)
+   Start at  22:41:07
+   Duration  3.63s (transform 8.75s, setup 0ms, import 12.10s, tests 1.87s, environment 4ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 46 pages indexables, 0 à corriger
+
+. : 46 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 61 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 65 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 30 source(s) (30 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+. : 42 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 46 pages, 46 avec hreflang, 0 à corriger
+. : 23 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (63 pages, Clarity sur 0, GA4 sur 0, langues de, en)
+check-droits : 61 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+Traceback (most recent call last):
+  File "/Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/energieausweisrechnen.de/scripts/check-regles.py", line 95, in <module>
+    autres = accueils_portefeuille(moi)
+  File "/Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/energieausweisrechnen.de/scripts/check-regles.py", line 57, in accueils_portefeuille
+    cache = json.load(open(CACHE)) if os.path.exists(CACHE) and time.time() - os.path.getmtime(CACHE) < 86400 else {}
+            ~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 17102479 (char 17102478)
