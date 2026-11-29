@@ -8,7 +8,7 @@ import { P } from '../../lib/engine/params';
 const lang = 'en';
 ---
 <PageLayout title="Energieausweis Rechnen: who is behind the calculators" description="Who publishes Energieausweis Rechnen, where the rules on energy certificates and BAFA and KfW funding come from, what we are not and how to report errors." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Energieausweis Rechnen</h1></header>
+  <div class="hero"><header class="mb-4"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Energieausweis Rechnen</h1></header></div>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>Energieausweis Rechnen is published by {AUTHOR_NAME}. It answers the questions owners in Germany face before selling, letting or renovating: do I need an energy certificate, which one, how long is it valid, and what funding can I get for roof, façade and windows?</p>

@@ -156,3 +156,13 @@ main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] { backgroun
 main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] :is(nav, ol, li, a, span, p, time) { color: #fff !important; }
 main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] + div, main:not(:has(> [data-fil])) > div:first-child:has(:is(.hero, .hero-band, .bandeau, [data-hero])) { padding-top: 0 !important; }
 main > [data-hero] { margin-top: 0 !important; }
+
+/* Pas de grand vide sous le formulaire (MASTERFACTORY §17.2) : dans le mini-simulateur, la colonne courte (formulaire, ou résultat
+   en attente d'un choix) suit l'autre en restant collée ; seulement sur un écran assez haut pour le montrer en entier. */
+@media (min-width: 640px) and (min-height: 640px) {
+  .rechner-mini > .grid > :is(form, [aria-live]) { position: sticky; top: 5.5rem; align-self: start; }
+}
+/* Pages de service (À propos, méthode, contact, légales) : h1 dans le bandeau ; un peu d'air entre lui et la prose. */
+.hero + .prose { margin-top: 1rem; }
+/* Replis « Details » / « Quellen » dans la carte grise du résultat : pas de bande blanche à côté du bouton. */
+.hero .rechner-mini [aria-live] details { background: transparent; }

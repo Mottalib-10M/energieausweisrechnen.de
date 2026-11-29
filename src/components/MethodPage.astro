@@ -24,7 +24,7 @@ const sources = Object.values(P.sources);
 const bsp = M.begZuschuss({ daemmung: 50000, fenster: 0, anlage: 0, we: 1, isfp: true, wpb: false });
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: de ? 'Start' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <div class="hero"><header class="mb-4"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header></div>
   {de ? (
   <div class="prose prose-slate max-w-none">
     <h2>1. Rechtsstand</h2>
