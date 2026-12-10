@@ -10,7 +10,7 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026-11-26';
-export const LAST_UPDATED = '2026-11-26';
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"de": "Herausgeber unabhängiger Rechner zum Energieausweis und zur Förderung energetischer Sanierung in Deutschland", "en": "Publisher of independent calculators on the German energy performance certificate and renovation grants"};
 export const AUTHOR_DESC: Record<string, string> = {"de": "Radif Partners liest für jeden Rechner die Quelle selbst: das Gebäudemodernisierungsgesetz auf gesetze-im-internet.de und im Bundesgesetzblatt 2026 I Nr. 226, die Richtlinie BEG Einzelmaßnahmen im Bundesanzeiger, die Seiten des BAFA und das KfW-Merkblatt 261. Daraus rechnet der Browser, bis wann Ihr Energieausweis gilt, welchen Ausweis Sie brauchen, welche Effizienzklasse Ihr Haus hat und wie viel Zuschuss Ihre Sanierung bekommt. Wir stellen keine Energieausweise aus, beraten nicht im Einzelfall und vermitteln keine Energieberater.", "en": "Radif Partners reads the source behind every calculator itself: the Building Modernisation Act on gesetze-im-internet.de and in Federal Law Gazette 2026 I no. 226, the BEG individual-measures guideline in the Federal Gazette, the BAFA pages and the KfW 261 information sheet. From these your browser works out how long your certificate is valid, which certificate you need, your home's efficiency class and the grant your renovation gets. We issue no certificates, give no individual advice and refer you to no energy adviser."};
